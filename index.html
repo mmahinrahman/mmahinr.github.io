@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Macintosh HD — Mohammad Mahin Rahman</title>
+
+    <!-- JetBrains Mono for authentic crisp system & terminal typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           CLASSIC MAC OS 8/9 PLATINUM THEME — RESET & VARIABLES
+           ========================================================= */
+        :root {
+            --desktop-bg: #3a6f8f;
+            --platinum-base: #dddddd;
+            --platinum-light: #ffffff;
+            --platinum-mid: #cccccc;
+            --platinum-dark: #888888;
+            --ink: #000000;
+            --note-yellow: #ffffcc;
+            --font-system: "JetBrains Mono", "Chicago", "Geneva", ui-monospace, Menlo, monospace;
+            --font-body: "Century Schoolbook", "New Century Schoolbook", Georgia, serif;
+            --menubar-h: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: var(--font-system);
+            font-size: 12px;
+            color: var(--ink);
+            background-color: var(--desktop-bg);
+            /* Classic pixel-dither desktop pattern */
+            background-image:
+                linear-gradient(45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.08) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.08) 75%);
+            background-size: 4px 4px;
+            background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+            user-select: none;
+        }
+
+        /* =========================================================
+           TOP MENU BAR (24px tall, #dddddd, 1px black bottom border)
+           ========================================================= */
+        #menubar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--menubar-h);
+            background: var(--platinum-base);
+            border-bottom: 1px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 9000;
+            padding: 0 6px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: inset 0 1px 0 var(--platinum-light);
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 2px;
+        }
+
+        .menu-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .menu-item:hover,
+        .menu-item.open {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+
+        .menu-item.open svg path,
+        .menu-item:hover svg path {
+            fill: #ffffff;
+        }
+
+        /* Dropdown Menus */
+        .menu-dropdown {
+            display: none;
+            position: absolute;
+            top: var(--menubar-h);
+            left: -1px;
+            min-width: 196px;
+            background: var(--platinum-base);
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 2px 0;
+            z-index: 9500;
+            font-weight: 400;
+            font-size: 11.5px;
+        }
+
+        .menu-item.open .menu-dropdown {
+            display: block;
+        }
+
+        .dropdown-option {
+            padding: 4px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .dropdown-option:hover:not(.disabled) {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+
+        .dropdown-option.disabled {
+            color: var(--platinum-dark);
+            cursor: default;
+        }
+
+        .dropdown-label {
+            padding: 3px 12px 2px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--platinum-dark);
+            border-bottom: 1px solid var(--platinum-light);
+            margin: 3px 2px;
+        }
+
+        .menu-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            padding-right: 4px;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           DESKTOP WORKSPACE & ICONS
+           ========================================================= */
+        #desktop {
+            position: relative;
+            width: 100vw;
+            height: calc(100vh - var(--menubar-h));
+            margin-top: var(--menubar-h);
+            overflow: hidden;
+        }
+
+        .icon-grid {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, 86px);
+            gap: 10px 6px;
+            justify-items: center;
+            z-index: 10;
+        }
+
+        .desktop-icon {
+            width: 84px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 3px 2px;
+            text-align: center;
+            outline: none;
+        }
+
+        .desktop-icon svg {
+            width: 36px;
+            height: 36px;
+            margin-bottom: 4px;
+            filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.45));
+        }
+
+        .icon-label {
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.25;
+            padding: 1px 4px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ink);
+            border: 1px solid transparent;
+            word-break: break-word;
+        }
+
+        .desktop-icon.selected .icon-label,
+        .desktop-icon:focus .icon-label {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+
+        .desktop-icon.selected svg {
+            opacity: 0.8;
+        }
+
+        /* =========================================================
+           MAC OS 9 PLATINUM WINDOW CHROME
+           ========================================================= */
+        .mac-window {
+            position: absolute;
+            background: var(--platinum-base);
+            border: 1px solid var(--ink);
+            box-shadow:
+                inset 1px 1px 0 var(--platinum-light),
+                inset -1px -1px 0 var(--platinum-dark),
+                2px 2px 0 var(--ink);
+            display: flex;
+            flex-direction: column;
+            min-width: 280px;
+            min-height: 180px;
+            max-width: calc(100vw - 12px);
+            max-height: calc(100vh - var(--menubar-h) - 12px);
+        }
+
+        .mac-window.hidden {
+            display: none !important;
+        }
+
+        .mac-window.collapsed .window-body,
+        .mac-window.collapsed .window-statusbar,
+        .mac-window.collapsed .resize-handle {
+            display: none;
+        }
+
+        .mac-window.collapsed {
+            height: auto !important;
+            min-height: 0 !important;
+        }
+
+        /* Classic Pinstriped Title Bar */
+        .title-bar {
+            height: 22px;
+            margin: 2px 2px 0 2px;
+            padding: 0 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: move;
+            background: var(--platinum-base);
+            border-bottom: 1px solid var(--ink);
+            flex-shrink: 0;
+        }
+
+        .mac-window.active .title-bar {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                #dddddd 0px,
+                #dddddd 1px,
+                #999999 1px,
+                #999999 2px
+            );
+        }
+
+        .mac-window:not(.active) .title-bar {
+            background: #e6e6e6;
+            color: #666666;
+        }
+
+        .title-bar-btn {
+            width: 13px;
+            height: 13px;
+            background: var(--platinum-base);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), inset -1px -1px 0 var(--platinum-dark);
+            cursor: pointer;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .title-bar-btn:active {
+            background: var(--ink);
+        }
+
+        .btn-collapse::after {
+            content: "";
+            position: absolute;
+            left: 1px;
+            right: 1px;
+            top: 4px;
+            height: 2px;
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .btn-collapse:active::after {
+            border-color: #fff;
+        }
+
+        .title-text {
+            background: var(--platinum-base);
+            padding: 0 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: calc(100% - 48px);
+        }
+
+        .mac-window:not(.active) .title-text {
+            background: #e6e6e6;
+        }
+
+        /* Window Inner Body */
+        .window-body {
+            background: var(--platinum-light);
+            margin: 3px;
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-dark);
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex: 1;
+            padding: 14px;
+            user-select: text;
+        }
+
+        .window-body.notepad-body {
+            background: var(--note-yellow);
+            font-family: var(--font-body);
+            line-height: 1.55;
+            position: relative;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .notes-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            background: var(--platinum-base);
+            border-bottom: 1px solid var(--ink);
+            font-family: var(--font-system);
+            font-size: 10.5px;
+            flex-shrink: 0;
+        }
+        .notes-editor {
+            flex: 1;
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            background: var(--note-yellow);
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            line-height: 1.6;
+            padding: 12px 14px;
+        }
+        .shared-add-form {
+            display: none;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px;
+            background: #f4f4ec;
+            border-bottom: 1px solid var(--ink);
+            align-items: center;
+        }
+        .shared-add-form.open {
+            display: flex;
+        }
+        .shared-inline-input {
+            padding: 3px 6px;
+            font-family: var(--font-system);
+            font-size: 10.5px;
+            border: 1px solid var(--ink);
+            background: #fff;
+            min-width: 110px;
+        }
+        .shared-action-cell {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .window-body.terminal-body {
+            background: #111411;
+            color: #c8f0c8;
+            font-family: var(--font-system);
+            font-size: 11.5px;
+            line-height: 1.5;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .window-body.finder-body {
+            padding: 0;
+        }
+
+        .window-statusbar {
+            background: var(--platinum-base);
+            border-top: 1px solid var(--platinum-dark);
+            padding: 3px 20px 3px 8px;
+            font-size: 10px;
+            color: var(--ink);
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            min-height: 20px;
+        }
+
+        /* Authentic Bottom-Right Diagonal Striped Resize Handle */
+        .resize-handle {
+            position: absolute;
+            right: 1px;
+            bottom: 1px;
+            width: 15px;
+            height: 15px;
+            cursor: nwse-resize;
+            background:
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent 0px,
+                    transparent 2px,
+                    #777777 2px,
+                    #777777 3px,
+                    #ffffff 3px,
+                    #ffffff 4px
+                );
+            border-top: 1px solid #999;
+            border-left: 1px solid #999;
+            z-index: 5;
+        }
+
+        /* =========================================================
+           CLASSIC BEVELED BUTTONS & INPUTS
+           ========================================================= */
+        .mac-btn {
+            background: var(--platinum-base);
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), inset -1px -1px 0 var(--platinum-dark), 1px 1px 0 var(--ink);
+            padding: 4px 10px;
+            font-family: var(--font-system);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .mac-btn:active {
+            background: var(--ink);
+            color: var(--platinum-light);
+            box-shadow: none;
+        }
+
+        .mac-btn.active-tab {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+
+        .mac-btn.primary {
+            outline: 2px solid var(--ink);
+            outline-offset: 2px;
+        }
+
+        /* Shared Files Toolbar & Search Bar */
+        .shared-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 8px;
+            background: var(--platinum-base);
+            border-bottom: 1px solid var(--ink);
+            flex-shrink: 0;
+        }
+
+        .shared-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .shared-search-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex: 1;
+            min-width: 170px;
+            max-width: 260px;
+        }
+
+        .shared-search-input {
+            flex: 1;
+            min-width: 0;
+            padding: 3px 6px;
+            font-family: var(--font-system);
+            font-size: 11px;
+            background: #ffffff;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-dark);
+        }
+
+        .shared-search-input:focus {
+            outline: none;
+            background: #fffff0;
+        }
+
+        .shared-clear-btn {
+            padding: 2px 7px;
+            font-size: 10px;
+            display: none;
+        }
+
+        .shared-clear-btn.visible {
+            display: inline-block;
+        }
+
+        /* =========================================================
+           CONTENT-SPECIFIC STYLES
+           ========================================================= */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: var(--platinum-base);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), inset -1px -1px 0 var(--platinum-dark);
+            margin-bottom: 12px;
+        }
+
+        .avatar-box {
+            width: 50px;
+            height: 50px;
+            background: var(--desktop-bg);
+            border: 1px solid var(--ink);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .body-copy {
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .info-table td {
+            padding: 5px 6px;
+            border-bottom: 1px dotted #aaaaaa;
+            vertical-align: top;
+        }
+
+        .info-table td:first-child {
+            font-weight: 700;
+            width: 112px;
+            color: #222;
+        }
+
+        /* Classic Finder List View */
+        .finder-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .finder-table th {
+            background: var(--platinum-base);
+            border-bottom: 1px solid var(--ink);
+            border-right: 1px solid var(--platinum-dark);
+            padding: 4px 8px;
+            text-align: left;
+            font-weight: 700;
+            cursor: pointer;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .finder-table th:hover {
+            background: #cccccc;
+        }
+
+        .finder-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #eeeeee;
+            vertical-align: middle;
+        }
+
+        .finder-row {
+            cursor: pointer;
+        }
+
+        .finder-row:hover {
+            background: #f2f6fa;
+        }
+
+        .finder-row.selected {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+
+        .finder-detail {
+            background: #f4f4f4;
+            border-top: 1px solid var(--ink);
+            padding: 9px 10px;
+            font-size: 11px;
+            line-height: 1.45;
+            min-height: 58px;
+            flex-shrink: 0;
+        }
+
+        /* Interactive Terminal */
+        #term-output {
+            flex: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-bottom: 6px;
+            font-size: 11px;
+        }
+
+        .term-input-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-top: 1px solid #2c382c;
+            padding-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .term-prompt {
+            color: #7cfc7c;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        #term-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #e8ffe8;
+            font-family: var(--font-system);
+            font-size: 11px;
+            outline: none;
+        }
+
+        /* Classic Memory Bar in About This Mac */
+        .mem-bar-track {
+            width: 100%;
+            height: 14px;
+            background: #ffffff;
+            border: 1px solid #000000;
+            box-shadow: inset 1px 1px 0 #888;
+            margin: 6px 0 4px;
+        }
+
+        .mem-bar-fill {
+            height: 100%;
+            background: #3a6f8f;
+            border-right: 1px solid #000;
+        }
+
+        /* =========================================================
+           CLASSIC MAC FINDER WINDOW STYLES
+           ========================================================= */
+        .finder-shell {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .finder-sidebar {
+            width: 158px;
+            flex-shrink: 0;
+            background: #e9eef3;
+            border-right: 1px solid var(--ink);
+            padding: 6px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .finder-sidebar-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 6px 2px;
+        }
+        .finder-side-btn {
+            width: 100%;
+            text-align: left;
+            padding: 5px 8px;
+            font-family: var(--font-system);
+            font-size: 11px;
+            font-weight: 600;
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .finder-side-btn:hover {
+            background: #d6e2ee;
+            border-color: #8ea4bf;
+        }
+        .finder-side-btn.active {
+            background: var(--ink);
+            color: var(--platinum-light);
+        }
+        .finder-main {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+        .finder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+            gap: 10px;
+        }
+        .finder-item-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 10px 6px;
+            background: #fafafa;
+            border: 1px solid #d0d0d0;
+            cursor: pointer;
+            font-family: var(--font-system);
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--ink);
+            gap: 6px;
+        }
+        .finder-item-card:hover {
+            background: #e8f0f8;
+            border-color: var(--ink);
+        }
+        .finder-item-glyph {
+            font-size: 24px;
+            line-height: 1;
+        }
+        .cp-table a {
+            color: #003399;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .cp-table a:hover {
+            color: #8b0000;
+        }
+        @media (max-width: 760px) {
+            .finder-shell {
+                flex-direction: column;
+            }
+            .finder-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--ink);
+                flex-direction: row;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding: 4px;
+            }
+            .finder-sidebar-label {
+                display: none;
+            }
+            .finder-side-btn {
+                width: auto;
+                white-space: nowrap;
+            }
+        }
+
+        /* =========================================================
+           TIC-TAC-TOE APP STYLES
+           ========================================================= */
+        .ttt-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .ttt-select {
+            font-family: var(--font-system);
+            font-size: 11px;
+            padding: 3px 6px;
+            background: #fff;
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-dark);
+        }
+        .ttt-score {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 11px;
+        }
+        .ttt-score-box {
+            background: var(--platinum-base);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), inset -1px -1px 0 var(--platinum-dark);
+            padding: 4px;
+        }
+        .ttt-status {
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 10px;
+            padding: 4px;
+            background: var(--note-yellow);
+            border: 1px solid var(--ink);
+        }
+        .ttt-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            max-width: 240px;
+            margin: 0 auto 12px;
+        }
+        .ttt-cell {
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border: 2px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), 1px 1px 0 var(--ink);
+            font-family: var(--font-system);
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+        }
+        .ttt-cell:hover:not(:disabled) {
+            background: #f2f6fa;
+        }
+        .ttt-cell.x-mark { color: #003399; }
+        .ttt-cell.o-mark { color: #8b0000; }
+        .ttt-cell.win-cell {
+            background: #ffffaa;
+            outline: 2px solid var(--ink);
+            outline-offset: -4px;
+        }
+
+        /* =========================================================
+           CALCULATOR APP STYLES
+           ========================================================= */
+        .calc-display {
+            width: 100%;
+            background: #f7f9f2;
+            border: 2px solid var(--ink);
+            box-shadow: inset 2px 2px 0 #b8c2aa;
+            padding: 10px 10px 8px;
+            font-family: var(--font-system);
+            font-size: 22px;
+            font-weight: 700;
+            text-align: right;
+            margin-bottom: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .calc-sub {
+            font-size: 10px;
+            color: #555;
+            text-align: right;
+            min-height: 14px;
+            margin-bottom: 4px;
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .calc-btn {
+            padding: 10px 4px;
+            font-family: var(--font-system);
+            font-size: 13px;
+            font-weight: 700;
+            background: var(--platinum-base);
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            box-shadow: inset 1px 1px 0 var(--platinum-light), inset -1px -1px 0 var(--platinum-dark), 1px 1px 0 var(--ink);
+            cursor: pointer;
+        }
+        .calc-btn:active {
+            background: var(--ink);
+            color: var(--platinum-light);
+            box-shadow: none;
+        }
+        .calc-btn.op {
+            background: #c8d6e5;
+        }
+        .calc-btn.eq {
+            background: #3a6f8f;
+            color: #ffffff;
+        }
+        .calc-btn.span-2 {
+            grid-column: span 2;
+        }
+
+        /* Profile photo inside Readme.txt */
+        .avatar-photo {
+            width: 58px;
+            height: 58px;
+            border: 1px solid var(--ink);
+            padding: 2px;
+            background: var(--platinum-light);
+            box-shadow: 1px 1px 0 var(--ink);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .avatar-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Classic System Alert Dialog Overlay */
+        #alert-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.28);
+            z-index: 9800;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #alert-overlay.show {
+            display: flex;
+        }
+
+        .alert-box {
+            background: var(--platinum-base);
+            border: 2px solid var(--ink);
+            box-shadow:
+                inset 1px 1px 0 var(--platinum-light),
+                inset -1px -1px 0 var(--platinum-dark),
+                4px 4px 0 var(--ink);
+            max-width: 380px;
+            width: 100%;
+            padding: 16px;
+        }
+
+        /* Mobile / Small Screen Adjustments */
+        @media (max-width: 760px) {
+            .icon-grid {
+                position: static;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 8px 6px;
+                gap: 6px;
+            }
+            .desktop-icon {
+                width: 72px;
+            }
+            .mac-window {
+                left: 8px !important;
+                top: 158px !important;
+                width: calc(100vw - 16px) !important;
+                max-height: calc(100vh - 190px);
+                min-width: 240px;
+            }
+            .resize-handle {
+                display: none;
+            }
+            .menu-item.hide-sm {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         TOP MENU BAR
+         ========================================================= -->
+    <header id="menubar" role="menubar">
+        <div class="menu-left">
+            <!-- Apple Menu -->
+            <div class="menu-item" data-menu="apple">
+                <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="#000" d="M9.5 1c.1 1.1-.4 2.2-1.1 2.9-.7.7-1.8 1.2-2.8 1.1-.1-1.1.4-2.1 1.1-2.8C7.4 1.5 8.5 1 9.5 1zm3.4 9.7c-.4.9-.9 1.7-1.5 2.5-.7.9-1.4 1.8-2.4 1.8s-1.2-.6-2.3-.6-1.4.6-2.3.6-1.6-.9-2.3-1.8C.9 11.7.2 9.4.5 7.4c.3-1.8 1.6-3 3.2-3 .9 0 1.7.6 2.3.6.6 0 1.5-.7 2.6-.6.5 0 1.9.2 2.7 1.4-.1.1-1.6.9-1.6 2.8 0 2.2 1.9 3 2 3z"/>
+                </svg>
+                <div class="menu-dropdown">
+                    <div class="dropdown-option" data-action="open" data-target="about-mac">About This Mac...</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-option" data-action="open" data-target="finder">Macintosh HD (Finder)</div>
+                    <div class="dropdown-option" data-action="open" data-target="about">About Me (Readme.txt)</div>
+                    <div class="dropdown-option" data-action="open" data-target="cp">CP Profiles</div>
+                    <div class="dropdown-option" data-action="open" data-target="calculator">Calculator.app</div>
+                    <div class="dropdown-option" data-action="open" data-target="shared">Shared Files</div>
+                    <div class="dropdown-option" data-action="new-terminal">New Terminal</div>
+                </div>
+            </div>
+
+            <!-- File Menu -->
+            <div class="menu-item" data-menu="file">
+                File
+                <div class="menu-dropdown">
+                    <div class="dropdown-option" data-action="open" data-target="finder">Open Finder (Macintosh HD)</div>
+                    <div class="dropdown-option" data-action="open" data-target="about">Open Readme.txt</div>
+                    <div class="dropdown-option" data-action="open" data-target="projects">Open Projects</div>
+                    <div class="dropdown-option" data-action="open" data-target="cp">Open CP Profiles</div>
+                    <div class="dropdown-option" data-action="open" data-target="shared">Open Shared Files</div>
+                    <div class="dropdown-option" data-action="open" data-target="calculator">Launch Calculator.app</div>
+                    <div class="dropdown-option" data-action="new-terminal">New Terminal</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-option" data-action="open-all">Open All Windows</div>
+                    <div class="dropdown-option" data-action="close-active">Close Active Window</div>
+                    <div class="dropdown-option" data-action="close-all">Close All Windows</div>
+                </div>
+            </div>
+
+            <!-- Edit Menu -->
+            <div class="menu-item hide-sm" data-menu="edit">
+                Edit
+                <div class="menu-dropdown">
+                    <div class="dropdown-option" data-action="copy-email">Copy Email Address</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-option disabled">Undo</div>
+                    <div class="dropdown-option disabled">Cut</div>
+                    <div class="dropdown-option disabled">Paste</div>
+                </div>
+            </div>
+
+            <!-- View Menu -->
+            <div class="menu-item hide-sm" data-menu="view">
+                View
+                <div class="menu-dropdown">
+                    <div class="dropdown-option" data-action="sort-icons">Sort Desktop Icons</div>
+                    <div class="dropdown-option" data-action="collapse-active">Collapse Active Window</div>
+                    <div class="dropdown-option" data-action="reset-windows">Clean Up Windows</div>
+                </div>
+            </div>
+
+            <!-- Special Menu -->
+            <div class="menu-item" data-menu="special">
+                Special
+                <div class="menu-dropdown">
+                    <div class="dropdown-label">Desktop Pattern</div>
+                    <div class="dropdown-option" data-action="wallpaper" data-color="#3a6f8f" data-label="Classic Slate Blue">Classic Slate Blue</div>
+                    <div class="dropdown-option" data-action="wallpaper" data-color="#2b6b6e" data-label="Retro Teal">Retro Teal</div>
+                    <div class="dropdown-option" data-action="wallpaper" data-color="#7d7d82" data-label="Platinum Gray">Platinum Gray</div>
+                    <div class="dropdown-option" data-action="wallpaper" data-color="#1f3354" data-label="Midnight Blue">Midnight Blue</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-option" data-action="empty-trash">Empty Trash...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Dynamic 12-Hour Clock (Updates Every Second) -->
+        <div class="menu-right">
+            <span id="live-clock">--:--:-- --</span>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         DESKTOP AREA
+         ========================================================= -->
+    <main id="desktop">
+
+        <!-- Desktop Icons (Right side grid on desktop, top row on mobile) -->
+        <nav class="icon-grid" id="icon-grid" aria-label="Desktop Icons">
+            <div class="desktop-icon" data-name="Macintosh HD" data-target="finder" tabindex="0" role="button" title="Double-click to open Macintosh HD / Finder">
+                <svg viewBox="0 0 36 36">
+                    <rect x="4" y="9" width="28" height="20" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+                    <rect x="7" y="12" width="22" height="10" fill="#a8c9e0" stroke="#000" stroke-width="1"/>
+                    <rect x="7" y="25" width="12" height="2" fill="#000"/>
+                    <circle cx="26" cy="26" r="1.8" fill="#50ff82" stroke="#000" stroke-width="0.8"/>
+                </svg>
+                <span class="icon-label">Macintosh HD</span>
+            </div>
+
+            <div class="desktop-icon" data-name="About Me" data-target="about" tabindex="0" role="button" title="Double-click to open About Me (Readme.txt)">
+                <svg viewBox="0 0 36 36">
+                    <rect x="4" y="6" width="28" height="24" fill="#e6e6e6" stroke="#000" stroke-width="2"/>
+                    <rect x="7" y="9" width="22" height="10" fill="#fff" stroke="#000" stroke-width="1"/>
+                    <rect x="7" y="23" width="12" height="2" fill="#000"/>
+                    <rect x="24" y="23" width="4" height="3" fill="#3a6f8f" stroke="#000" stroke-width="1"/>
+                </svg>
+                <span class="icon-label">Readme.txt</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Projects" data-target="projects" tabindex="0" role="button" title="Double-click to open Projects">
+                <svg viewBox="0 0 36 36">
+                    <path d="M3 10 H14 L17 13 H33 V30 H3 Z" fill="#a8c9e0" stroke="#000" stroke-width="2"/>
+                    <path d="M3 14 H33" stroke="#000" stroke-width="1.5"/>
+                    <rect x="6" y="16" width="24" height="2" fill="#d4e6f2"/>
+                </svg>
+                <span class="icon-label">Projects</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Setup & Tools" data-target="setup" tabindex="0" role="button" title="Double-click to open Setup & Tools">
+                <svg viewBox="0 0 36 36">
+                    <path d="M7 4 H23 L29 10 V32 H7 Z" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                    <path d="M23 4 V10 H29" fill="#cccccc" stroke="#000" stroke-width="1.5"/>
+                    <line x1="11" y1="16" x2="25" y2="16" stroke="#333" stroke-width="1.5"/>
+                    <line x1="11" y1="21" x2="25" y2="21" stroke="#333" stroke-width="1.5"/>
+                    <line x1="11" y1="26" x2="20" y2="26" stroke="#333" stroke-width="1.5"/>
+                </svg>
+                <span class="icon-label">Setup</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Log & Notes" data-target="notes" tabindex="0" role="button" title="Double-click to open Log & Notes">
+                <svg viewBox="0 0 36 36">
+                    <rect x="6" y="5" width="24" height="26" fill="#ffffcc" stroke="#000" stroke-width="2"/>
+                    <line x1="6" y1="11" x2="30" y2="11" stroke="#000" stroke-width="1.5"/>
+                    <line x1="10" y1="16" x2="26" y2="16" stroke="#666" stroke-width="1"/>
+                    <line x1="10" y1="21" x2="26" y2="21" stroke="#666" stroke-width="1"/>
+                    <line x1="10" y1="26" x2="20" y2="26" stroke="#666" stroke-width="1"/>
+                </svg>
+                <span class="icon-label">Log &amp; Notes</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Shared Files" data-target="shared" tabindex="0" role="button" title="Double-click to open Shared Files">
+                <svg viewBox="0 0 36 36">
+                    <path d="M3 10 H14 L17 13 H33 V30 H3 Z" fill="#f0d98c" stroke="#000" stroke-width="2"/>
+                    <path d="M3 14 H33" stroke="#000" stroke-width="1.5"/>
+                    <rect x="13" y="18" width="10" height="8" fill="#ffffff" stroke="#000" stroke-width="1"/>
+                    <line x1="15" y1="21" x2="21" y2="21" stroke="#333" stroke-width="1"/>
+                    <line x1="15" y1="24" x2="19" y2="24" stroke="#333" stroke-width="1"/>
+                </svg>
+                <span class="icon-label">Shared Files</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Terminal" data-target="terminal" tabindex="0" role="button" title="Double-click to open Terminal">
+                <svg viewBox="0 0 36 36">
+                    <rect x="4" y="6" width="28" height="24" fill="#d8d8d8" stroke="#000" stroke-width="2"/>
+                    <rect x="7" y="9" width="22" height="17" fill="#111411" stroke="#000" stroke-width="1"/>
+                    <text x="10" y="21" fill="#7cfc7c" font-size="9" font-weight="bold" font-family="monospace">&gt;_</text>
+                </svg>
+                <span class="icon-label">Terminal</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Contact" data-target="contact" tabindex="0" role="button" title="Double-click to open Contact">
+                <svg viewBox="0 0 36 36">
+                    <rect x="4" y="9" width="28" height="18" fill="#ffffff" stroke="#000" stroke-width="2"/>
+                    <path d="M4 9 L18 20 L32 9" fill="none" stroke="#000" stroke-width="1.8"/>
+                    <rect x="23" y="12" width="5" height="6" fill="#3a6f8f" stroke="#000" stroke-width="1"/>
+                </svg>
+                <span class="icon-label">Contact</span>
+            </div>
+
+            <div class="desktop-icon" data-name="CP Profiles" data-target="cp" tabindex="0" role="button" title="Double-click to open Competitive Programming Profiles">
+                <svg viewBox="0 0 36 36">
+                    <rect x="4" y="6" width="28" height="24" fill="#18222e" stroke="#000" stroke-width="2"/>
+                    <path d="M12 13 L8 18 L12 23" fill="none" stroke="#00ffff" stroke-width="2"/>
+                    <path d="M24 13 L28 18 L24 23" fill="none" stroke="#50ff82" stroke-width="2"/>
+                    <line x1="20" y1="11" x2="16" y2="25" stroke="#ffd700" stroke-width="2"/>
+                </svg>
+                <span class="icon-label">CP Profiles</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Trash" data-target="trash" tabindex="0" role="button" title="Double-click to open Trash">
+                <svg viewBox="0 0 36 36">
+                    <rect x="9" y="10" width="18" height="22" fill="#e6e6e6" stroke="#000" stroke-width="2"/>
+                    <rect x="7" y="7" width="22" height="4" fill="#cccccc" stroke="#000" stroke-width="1.5"/>
+                    <rect x="14" y="4" width="8" height="3" fill="#cccccc" stroke="#000" stroke-width="1.5"/>
+                    <line x1="14" y1="14" x2="14" y2="28" stroke="#000" stroke-width="1.5"/>
+                    <line x1="18" y1="14" x2="18" y2="28" stroke="#000" stroke-width="1.5"/>
+                    <line x1="22" y1="14" x2="22" y2="28" stroke="#000" stroke-width="1.5"/>
+                </svg>
+                <span class="icon-label">Trash</span>
+            </div>
+
+            <div class="desktop-icon" data-name="Calculator.app" data-target="calculator" tabindex="0" role="button" title="Double-click to open Calculator.app">
+                <svg viewBox="0 0 36 36">
+                    <rect x="7" y="4" width="22" height="28" fill="#dcdcdc" stroke="#000" stroke-width="2"/>
+                    <rect x="10" y="7" width="16" height="6" fill="#f7f9f2" stroke="#000" stroke-width="1.2"/>
+                    <rect x="10" y="16" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1"/>
+                    <rect x="16" y="16" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1"/>
+                    <rect x="22" y="16" width="4" height="3" fill="#c8d6e5" stroke="#000" stroke-width="1"/>
+                    <rect x="10" y="21" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1"/>
+                    <rect x="16" y="21" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1"/>
+                    <rect x="22" y="21" width="4" height="8" fill="#3a6f8f" stroke="#000" stroke-width="1"/>
+                    <rect x="10" y="26" width="10" height="3" fill="#fff" stroke="#000" stroke-width="1"/>
+                </svg>
+                <span class="icon-label">Calculator</span>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             WINDOW 1: ABOUT ME (Readme.txt) — OPENS AUTOMATICALLY
+             ========================================================= -->
+        <section id="win-about" class="mac-window active" style="top: 28px; left: 32px; width: 520px; height: 420px; z-index: 100;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="about" title="Close" aria-label="Close About Me"></button>
+                <span class="title-text">About Me — Readme.txt</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="about" title="Collapse / Shade" aria-label="Collapse About Me"></button>
+            </div>
+            <div class="window-body">
+                <div class="profile-header">
+                    <div class="avatar-photo">
+                        <img src="profile.jpg" alt="Mohammad Mahin Rahman" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="avatar-box" style="display:none; width:100%; height:100%; border:none;">MM</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 14px; font-weight: 700;">Mohammad Mahin Rahman</div>
+                        <div style="font-size: 11px; color: #333; margin-top: 2px;">B.Sc. in CSE &middot; Daffodil International University (Summer 2026)</div>
+                        <div style="font-size: 10.5px; color: #555; margin-top: 2px;">Student ID: 262-15-297 &middot; Birulia, Dhaka, Bangladesh</div>
+                    </div>
+                </div>
+
+                <p class="body-copy">
+                    Hello — I'm <strong>Mahin</strong>, an undergraduate Computer Science &amp; Engineering student living in the university hostel at Daffodil Smart City, Birulia. I enjoy writing clean C programs, solving algorithmic problems, customizing Linux environments, and building simple things that actually work.
+                </p>
+
+                <table class="info-table">
+                    <tr>
+                        <td>University</td>
+                        <td>Daffodil International University (CSE, Summer 2026 batch)</td>
+                    </tr>
+                    <tr>
+                        <td>Previous School</td>
+                        <td>HSC from BIAM Model School &amp; College</td>
+                    </tr>
+                    <tr>
+                        <td>Programs &amp; Clubs</td>
+                        <td>Aspire Leaders Program (Cohort 3, 2026) &middot; Daffodil Prothom Alo Bondhushava &middot; DIU Computer Programming Club</td>
+                    </tr>
+                    <tr>
+                        <td>Goal</td>
+                        <td>Preparing for the Global Undergraduate Exchange Program (2027–2028)</td>
+                    </tr>
+                </table>
+
+                <div style="margin-top: 12px; border: 1px solid #000; background: #f8f8f4; padding: 8px 10px;">
+                    <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px;">Recent Projects</div>
+                    <ul style="margin: 0; padding-left: 16px; font-size: 11px; line-height: 1.55;">
+                        <li><strong>C23 Terminal Tic-Tac-Toe</strong> (Dec 2026) — CSE114 lab group project</li>
+                        <li><strong>C Student Management System</strong> (Dec 2026) — CLI app on GitHub</li>
+                        <li><strong>Raylib GUI Calculator</strong> (Sep 2026) — Desktop calculator in C</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="mac-btn primary" data-open="projects">All Projects</button>
+                    <button type="button" class="mac-btn" data-open="finder">Finder</button>
+                    <button type="button" class="mac-btn" data-open="cp">CP Profiles</button>
+                    <button type="button" class="mac-btn" data-open="shared">Shared Files / CV</button>
+                    <button type="button" class="mac-btn" data-open="calculator">Calculator</button>
+                    <button type="button" class="mac-btn" data-open="terminal">Launch Terminal</button>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>Readme.txt</span>
+                <span>Double-click desktop icons to open more windows</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 2: PROJECTS (Finder List View)
+             ========================================================= -->
+        <section id="win-projects" class="mac-window hidden" style="top: 58px; left: 76px; width: 540px; height: 360px; z-index: 95;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="projects" title="Close" aria-label="Close Projects"></button>
+                <span class="title-text">Projects</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="projects" title="Collapse" aria-label="Collapse Projects"></button>
+            </div>
+            <div class="window-body finder-body" style="display: flex; flex-direction: column;">
+                <div style="overflow-y: auto; flex: 1;">
+                    <table class="finder-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">Name &#x25BE;</th>
+                                <th data-sort="date" style="width: 92px;">Date</th>
+                                <th data-sort="kind" style="width: 100px;">Kind</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="finder-detail" id="project-detail">
+                    Click a project row above to view its full details.
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>5 items</span>
+                <span>Finder List View</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 3: SETUP & TOOLS (System Info)
+             ========================================================= -->
+        <section id="win-setup" class="mac-window hidden" style="top: 82px; left: 110px; width: 490px; height: 340px; z-index: 92;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="setup" title="Close" aria-label="Close Setup and Tools"></button>
+                <span class="title-text">Setup &amp; Tools — System Info</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="setup" title="Collapse" aria-label="Collapse Setup and Tools"></button>
+            </div>
+            <div class="window-body">
+<pre style="margin: 0; white-space: pre-wrap; font-family: var(--font-system); font-size: 11px; line-height: 1.55;">[hardware]
+laptop     = 2026 13" MacBook Air M5 (16GB RAM / 512GB)
+display    = External monitor
+
+[linux_vm]
+hypervisor = VMware Fusion
+os         = Debian 13 ARM64
+desktop    = KDE Plasma
+
+[terminal_and_editor]
+shell      = Zsh + Starship prompt
+terminals  = Kitty, iTerm2
+editor     = Neovim
+cli_tools  = bat, lsd, fastfetch, yazi
+
+[typesetting_and_fonts]
+latex      = Overleaf / LetX
+body_font  = Century Schoolbook
+code_font  = JetBrains Mono
+
+[languages_and_judges]
+languages  = C (C23), C++, Python, Java
+platforms  = CodeChef, beecrowd, HackerRank, VJudge, LeetCode</pre>
+            </div>
+            <div class="window-statusbar">
+                <span>System Profile</span>
+                <span>Read-only</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 4: SHARED FILES (Finder Download / Share Folder)
+             ========================================================= -->
+        <section id="win-shared" class="mac-window hidden" style="top: 94px; left: 96px; width: 590px; height: 390px; z-index: 93;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="shared" title="Close" aria-label="Close Shared Files"></button>
+                <span class="title-text">Shared Files</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="shared" title="Collapse" aria-label="Collapse Shared Files"></button>
+            </div>
+            <div class="window-body finder-body" style="display: flex; flex-direction: column;">
+                <!-- Category Filter Tabs + Live Search Bar -->
+                <div class="shared-toolbar">
+                    <div class="shared-tabs" role="tablist" aria-label="Filter shared files by category">
+                        <button type="button" class="mac-btn active-tab" data-cat="All">All</button>
+                        <button type="button" class="mac-btn" data-cat="PDF">PDF</button>
+                        <button type="button" class="mac-btn" data-cat="Code">Code</button>
+                        <button type="button" class="mac-btn" data-cat="Notes">Notes</button>
+                    </div>
+                    <div class="shared-search-wrap">
+                        <input
+                            type="text"
+                            id="shared-search-input"
+                            class="shared-search-input"
+                            placeholder="Search files..."
+                            aria-label="Search shared files"
+                        >
+                        <button
+                            type="button"
+                            id="shared-clear-btn"
+                            class="mac-btn shared-clear-btn"
+                            aria-label="Clear search"
+                        >Clear</button>
+                    </div>
+                </div>
+
+                <!-- File List Table -->
+                <div style="overflow-y: auto; flex: 1;">
+                    <table class="finder-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th style="width: 58px;">Type</th>
+                                <th style="width: 72px;">Size</th>
+                                <th style="width: 82px;">Date</th>
+                                <th style="width: 86px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shared-tbody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Local Preview Uploader -->
+                <div style="padding: 6px 8px; background: var(--platinum-base); border-top: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                        <button type="button" class="mac-btn" id="shared-toggle-add-btn" style="padding: 3px 9px;">+ Add Entry</button>
+                        <label class="mac-btn" style="padding: 3px 9px;">
+                            + Upload File
+                            <input type="file" id="shared-upload-input" style="display: none;">
+                        </label>
+                    </div>
+                    <span style="font-size: 10px; color: #333;">Live editable in this session</span>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span id="shared-status-count">0 items</span>
+                <span>Shared Folder (Editable)</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 5: INTERACTIVE TERMINAL
+             ========================================================= -->
+        <section id="win-terminal" class="mac-window hidden" style="top: 74px; left: 140px; width: 520px; height: 340px; z-index: 94;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="terminal" title="Close" aria-label="Close Terminal"></button>
+                <span class="title-text">Terminal — zsh (mahin@macbook-air)</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="terminal" title="Collapse" aria-label="Collapse Terminal"></button>
+            </div>
+            <div class="window-body terminal-body" id="terminal-body">
+                <div id="term-output"></div>
+                <form class="term-input-row" id="term-form">
+                    <span class="term-prompt">mahin@mac ~ %</span>
+                    <input type="text" id="term-input" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+                </form>
+            </div>
+            <div class="window-statusbar">
+                <span>zsh &middot; type 'help'</span>
+                <span>80x24</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 6: LOG & NOTES (Journal) — LIVE EDITABLE
+             ========================================================= -->
+        <section id="win-notes" class="mac-window hidden" style="top: 108px; left: 160px; width: 440px; height: 350px; z-index: 90;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="notes" title="Close" aria-label="Close Log and Notes"></button>
+                <span class="title-text">Log &amp; Notes — Journal</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="notes" title="Collapse" aria-label="Collapse Log and Notes"></button>
+            </div>
+            <div class="window-body notepad-body">
+                <div class="notes-toolbar">
+                    <span style="font-weight: 700;">Journal &middot; Live Editor</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button type="button" class="mac-btn" id="notes-stamp-btn" style="padding: 2px 7px; font-size: 10px;">+ Timestamp</button>
+                        <button type="button" class="mac-btn" id="notes-copy-btn" style="padding: 2px 7px; font-size: 10px;">Copy</button>
+                        <button type="button" class="mac-btn" id="notes-clear-btn" style="padding: 2px 7px; font-size: 10px;">Clear</button>
+                    </div>
+                </div>
+                <textarea id="notes-editor" class="notes-editor" spellcheck="true" aria-label="Editable journal notes">Journal · Updated Jan 2027
+
+Mandarin Chinese:
+Currently learning beginner Mandarin—working through Pinyin, the four tones, stroke order, and simple everyday conversation.
+
+Recent Milestones (Dec 2026):
+Submitted the C23 Terminal Tic-Tac-Toe & C Student Management System projects, competed in DIU Take-Off, and gave an academic presentation on Anne Frank's The Diary of a Young Girl.
+
+Favorites:
+Black coffee, crisp winter weather, and Bengali dishes—especially aloo bhorta, kacchi biryani, and morog polao.</textarea>
+            </div>
+            <div class="window-statusbar">
+                <span id="notes-status">0 words</span>
+                <span id="notes-saved-at">Ready</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 7: CONTACT
+             ========================================================= -->
+        <section id="win-contact" class="mac-window hidden" style="top: 84px; left: 112px; width: 470px; height: 350px; z-index: 88;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="contact" title="Close" aria-label="Close Contact"></button>
+                <span class="title-text">Contact &amp; Social Profiles</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="contact" title="Collapse" aria-label="Collapse Contact"></button>
+            </div>
+            <div class="window-body" style="background: var(--platinum-base); box-shadow: none; border: none; padding: 12px;">
+                <div style="background: #fff; border: 1px solid #000; padding: 9px 10px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 9.5px; color: #555; font-weight: 700;">PRIMARY E-MAIL</div>
+                        <div style="font-weight: 700; font-size: 11.5px; margin-top: 2px;">mohammadmahin248@gmail.com</div>
+                    </div>
+                    <button type="button" class="mac-btn primary" id="copy-email-btn">Copy Email</button>
+                </div>
+
+                <div style="background: #fff; border: 1px solid #000; padding: 9px 10px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                    <div>
+                        <div style="font-size: 9.5px; color: #555; font-weight: 700;">INSTITUTE E-MAIL (DIU)</div>
+                        <div style="font-weight: 700; font-size: 11.5px; margin-top: 2px;">262-15-297@diu.edu.bd</div>
+                    </div>
+                    <button type="button" class="mac-btn" id="copy-diu-email-btn">Copy Email</button>
+                </div>
+
+                <table class="info-table" style="background: #fff; border: 1px solid #000; margin-top: 0;">
+                    <tr>
+                        <td style="padding: 6px 8px;">GitHub:</td>
+                        <td style="padding: 6px 8px;"><a href="https://github.com/mmahinrahman" target="_blank" rel="noopener noreferrer" style="color: #003399; font-weight: 700;">github.com/mmahinrahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px;">LinkedIn:</td>
+                        <td style="padding: 6px 8px;"><a href="https://www.linkedin.com/in/mmahinrahman/" target="_blank" rel="noopener noreferrer" style="color: #003399; font-weight: 700;">linkedin.com/in/mmahinrahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px;">Facebook:</td>
+                        <td style="padding: 6px 8px;"><a href="https://www.facebook.com/mohammadmahin.rahman/" target="_blank" rel="noopener noreferrer" style="color: #003399; font-weight: 700;">facebook.com/mohammadmahin.rahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px;">Instagram:</td>
+                        <td style="padding: 6px 8px;"><a href="https://www.instagram.com/m_mahin_rahman/" target="_blank" rel="noopener noreferrer" style="color: #003399; font-weight: 700;">instagram.com/m_mahin_rahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 8px; border-bottom: none;">Location:</td>
+                        <td style="padding: 6px 8px; border-bottom: none;">DIU Hostel, Birulia, Dhaka, Bangladesh</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="window-statusbar">
+                <span>Ready</span>
+                <span>All Links Active</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 12: CLASSIC MAC FINDER (Macintosh HD)
+             ========================================================= -->
+        <section id="win-finder" class="mac-window hidden" style="top: 46px; left: 66px; width: 610px; height: 390px; z-index: 96;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="finder" title="Close" aria-label="Close Finder"></button>
+                <span class="title-text">Macintosh HD — Finder</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="finder" title="Collapse" aria-label="Collapse Finder"></button>
+            </div>
+            <div class="window-body finder-body" style="display: flex; flex-direction: column;">
+                <div class="finder-shell">
+                    <aside class="finder-sidebar" id="finder-sidebar" aria-label="Finder Places">
+                        <div class="finder-sidebar-label">Places</div>
+                        <button type="button" class="finder-side-btn active" data-finder-view="Desktop">&#128187; Desktop</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Projects">&#128193; Projects</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Shared Files">&#128194; Shared Files</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Competitive Programming">&#127942; CP Profiles</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Contact">&#128231; Contact</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Terminal">&gt;_ Terminal</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Calculator">&#129518; Calculator</button>
+                        <button type="button" class="finder-side-btn" data-finder-view="Trash">&#128465; Trash</button>
+                    </aside>
+                    <div class="finder-main">
+                        <div id="finder-heading" style="font-size: 11px; font-weight: 700; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 10px;">Desktop — All Portfolio Items</div>
+                        <div class="finder-grid" id="finder-grid"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span id="finder-status">Macintosh HD</span>
+                <span>16 GB Unified &middot; MahinOS 9.2</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 13: COMPETITIVE PROGRAMMING PROFILES
+             ========================================================= -->
+        <section id="win-cp" class="mac-window hidden" style="top: 76px; left: 132px; width: 520px; height: 320px; z-index: 91;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="cp" title="Close" aria-label="Close CP Profiles"></button>
+                <span class="title-text">Competitive Programming Profiles</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="cp" title="Collapse" aria-label="Collapse CP Profiles"></button>
+            </div>
+            <div class="window-body">
+                <p class="body-copy" style="font-size: 12.5px; margin-bottom: 10px;">
+                    Active problem solving in <strong>C, C++, Python, and Java</strong> across online judges. Click any profile below to open it directly:
+                </p>
+                <table class="info-table cp-table" style="border: 1px solid #000; background: #fff;">
+                    <tr style="background: var(--platinum-base);">
+                        <td style="padding: 6px 8px; border-bottom: 1px solid #000;">Platform</td>
+                        <td style="padding: 6px 8px; border-bottom: 1px solid #000; font-weight: 700;">Handle / Profile</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 7px 8px;">Codeforces</td>
+                        <td style="padding: 7px 8px;"><a href="https://codeforces.com/profile/mmahinrahman" target="_blank" rel="noopener noreferrer">mmahinrahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 7px 8px;">CodeChef</td>
+                        <td style="padding: 7px 8px;"><a href="https://www.codechef.com/users/m_mahin_rahman" target="_blank" rel="noopener noreferrer">m_mahin_rahman</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 7px 8px;">beecrowd</td>
+                        <td style="padding: 7px 8px;"><a href="https://judge.beecrowd.com/en/profile/1283725" target="_blank" rel="noopener noreferrer">mmahinrahman (ID: 1283725)</a></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 7px 8px; border-bottom: none;">VJudge</td>
+                        <td style="padding: 7px 8px; border-bottom: none;"><a href="https://vjudge.net/user/mmahinrahman" target="_blank" rel="noopener noreferrer">mmahinrahman</a></td>
+                    </tr>
+                </table>
+                <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="mac-btn" data-open="projects">View Projects</button>
+                    <button type="button" class="mac-btn" data-open="contact">Contact Links</button>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>4 Online Judges</span>
+                <span>C / C++ / Python / Java</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 8: TRASH
+             ========================================================= -->
+        <section id="win-trash" class="mac-window hidden" style="top: 132px; left: 210px; width: 350px; height: 220px; z-index: 86;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="trash" title="Close" aria-label="Close Trash"></button>
+                <span class="title-text">Trash</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="trash" title="Collapse" aria-label="Collapse Trash"></button>
+            </div>
+            <div class="window-body" style="text-align: center; padding: 18px 14px;" id="trash-content">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">3 items waiting to be deleted:</div>
+                <div class="body-copy" style="font-size: 12.5px; color: #333; margin-bottom: 14px;">
+                    Deleted bugs, dangling C pointers, and unused Windows VMs.
+                </div>
+                <button type="button" class="mac-btn primary" id="empty-trash-btn">Empty Trash...</button>
+            </div>
+            <div class="window-statusbar">
+                <span id="trash-status-count">3 items</span>
+                <span id="trash-status-size">4.2 MB</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 9: ABOUT THIS MAC (MahinOS 9.2)
+             ========================================================= -->
+        <section id="win-about-mac" class="mac-window hidden" style="top: 70px; left: 150px; width: 380px; height: 270px; z-index: 120;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="about-mac" title="Close" aria-label="Close About This Mac"></button>
+                <span class="title-text">About This Mac</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="about-mac" title="Collapse" aria-label="Collapse About This Mac"></button>
+            </div>
+            <div class="window-body" style="padding: 16px;">
+                <div style="text-align: center; margin-bottom: 12px;">
+                    <div style="font-size: 18px; font-weight: 700; letter-spacing: 0.03em;">MahinOS 9.2</div>
+                    <div style="font-size: 10.5px; color: #444; margin-top: 2px;">Macintosh Portfolio Edition &copy; 2027</div>
+                </div>
+                <div style="border-top: 1px solid #999; border-bottom: 1px solid #999; padding: 8px 0; font-size: 11px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                        <span><strong>Built-in Memory:</strong></span>
+                        <span>16 GB Unified (M5)</span>
+                    </div>
+                    <div class="mem-bar-track">
+                        <div class="mem-bar-fill" style="width: 42%;"></div>
+                    </div>
+                    <div style="font-size: 10px; color: #444;">Largest Unused Block: 9.28 GB</div>
+                </div>
+                <div style="text-align: center; margin-top: 12px;">
+                    <button type="button" class="mac-btn primary" data-close="about-mac">OK</button>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>System Information</span>
+                <span>M5</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 10: TIC-TAC-TOE APP (Inspired by C23 CSE114 Project)
+             ========================================================= -->
+        <section id="win-tictactoe" class="mac-window hidden" style="top: 64px; left: 190px; width: 340px; height: 420px; z-index: 110;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="tictactoe" title="Close" aria-label="Close TicTacToe"></button>
+                <span class="title-text">TicTacToe.app</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="tictactoe" title="Collapse" aria-label="Collapse TicTacToe"></button>
+            </div>
+            <div class="window-body" style="background: var(--platinum-base); border: none; box-shadow: none; padding: 12px;">
+                <div class="ttt-toolbar">
+                    <label for="ttt-mode" style="font-size: 11px; font-weight: 700;">Mode:</label>
+                    <select id="ttt-mode" class="ttt-select">
+                        <option value="smart">vs CPU (Smart)</option>
+                        <option value="easy">vs CPU (Easy)</option>
+                        <option value="2p">2 Players</option>
+                    </select>
+                </div>
+
+                <div class="ttt-score">
+                    <div class="ttt-score-box"><strong>X Wins</strong><div id="ttt-score-x">0</div></div>
+                    <div class="ttt-score-box"><strong>Draws</strong><div id="ttt-score-d">0</div></div>
+                    <div class="ttt-score-box"><strong>O Wins</strong><div id="ttt-score-o">0</div></div>
+                </div>
+
+                <div id="ttt-status" class="ttt-status">Turn: X</div>
+
+                <div class="ttt-board" id="ttt-board"></div>
+
+                <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="mac-btn primary" id="ttt-rematch-btn">New Round</button>
+                    <button type="button" class="mac-btn" id="ttt-reset-score-btn">Reset Score</button>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>C23 CSE114 Lab Project (72_B2, G2)</span>
+                <span>3x3</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+        <!-- =========================================================
+             WINDOW 11: CALCULATOR APP (Nod to Raylib C Calculator)
+             ========================================================= -->
+        <section id="win-calculator" class="mac-window hidden" style="top: 88px; left: 260px; width: 280px; height: 360px; z-index: 112;">
+            <div class="title-bar">
+                <button type="button" class="title-bar-btn btn-close" data-win="calculator" title="Close" aria-label="Close Calculator"></button>
+                <span class="title-text">Calculator.app</span>
+                <button type="button" class="title-bar-btn btn-collapse" data-win="calculator" title="Collapse" aria-label="Collapse Calculator"></button>
+            </div>
+            <div class="window-body" style="background: var(--platinum-base); border: none; box-shadow: none; padding: 12px;">
+                <div id="calc-sub" class="calc-sub"></div>
+                <div id="calc-display" class="calc-display">0</div>
+                <div class="calc-grid" id="calc-grid">
+                    <button type="button" class="calc-btn op" data-calc="C">C</button>
+                    <button type="button" class="calc-btn op" data-calc="BKSP">&#9003;</button>
+                    <button type="button" class="calc-btn op" data-calc="/">÷</button>
+                    <button type="button" class="calc-btn op" data-calc="*">×</button>
+
+                    <button type="button" class="calc-btn" data-calc="7">7</button>
+                    <button type="button" class="calc-btn" data-calc="8">8</button>
+                    <button type="button" class="calc-btn" data-calc="9">9</button>
+                    <button type="button" class="calc-btn op" data-calc="-">−</button>
+
+                    <button type="button" class="calc-btn" data-calc="4">4</button>
+                    <button type="button" class="calc-btn" data-calc="5">5</button>
+                    <button type="button" class="calc-btn" data-calc="6">6</button>
+                    <button type="button" class="calc-btn op" data-calc="+">+</button>
+
+                    <button type="button" class="calc-btn" data-calc="1">1</button>
+                    <button type="button" class="calc-btn" data-calc="2">2</button>
+                    <button type="button" class="calc-btn" data-calc="3">3</button>
+                    <button type="button" class="calc-btn eq" data-calc="=" style="grid-row: span 2;">=</button>
+
+                    <button type="button" class="calc-btn span-2" data-calc="0">0</button>
+                    <button type="button" class="calc-btn" data-calc=".">.</button>
+                </div>
+            </div>
+            <div class="window-statusbar">
+                <span>Raylib C Calculator Port</span>
+                <span>Keys OK</span>
+            </div>
+            <div class="resize-handle" title="Resize window"></div>
+        </section>
+
+    </main>
+
+    <!-- Classic System Alert Modal -->
+    <div id="alert-overlay" role="dialog" aria-modal="true">
+        <div class="alert-box">
+            <div style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px;">
+                <div style="width: 28px; height: 28px; border: 2px solid #000; background: #ffffcc; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0;">!</div>
+                <div id="alert-message" style="font-size: 11.5px; line-height: 1.45;"></div>
+            </div>
+            <div id="alert-buttons" style="display: flex; justify-content: flex-end; gap: 8px;"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           OPTIONAL CLOUD STORAGE CONFIG (SUPABASE — FREE TIER)
+           To enable true cross-device file uploads & downloads on
+           GitHub Pages:
+           1. Create a free Supabase project & public Storage bucket
+              named "shared-files".
+           2. Paste your Project URL and Anon Key below.
+           Until configured, Shared Files uses the SHARED_FILES array
+           below plus local browser session previews.
+           ========================================================= */
+        const SUPABASE_CONFIG = {
+            enabled: false,
+            url: 'https://YOUR-PROJECT-ID.supabase.co',
+            anonKey: 'YOUR-PUBLIC-ANON-KEY',
+            bucket: 'shared-files'
+        };
+
+        /* =========================================================
+           SHARED FILES DATA — Edit URLs here for permanent links
+           ========================================================= */
+        const SHARED_FILES = [
+            {
+                name: 'Mahin_CV_2027.pdf',
+                type: 'PDF',
+                category: 'PDF',
+                size: '240 KB',
+                date: 'Jan 2027',
+                description: 'Academic CV / Resume (replace "#" with your hosted PDF link).',
+                url: '#'
+            },
+            {
+                name: 'CSE114_TicTacToe_C23.zip',
+                type: 'ZIP',
+                category: 'Code',
+                size: '48 KB',
+                date: 'Dec 2026',
+                description: 'C23 Terminal Tic-Tac-Toe group project source code (Section 72_B2).',
+                url: '#'
+            },
+            {
+                name: 'Student_Management_CLI.c',
+                type: 'C',
+                category: 'Code',
+                size: '18 KB',
+                date: 'Dec 2026',
+                description: 'Single-file C Student Management System source code.',
+                url: '#'
+            },
+            {
+                name: 'Mandarin_Pinyin_Notes.pdf',
+                type: 'PDF',
+                category: 'Notes',
+                size: '152 KB',
+                date: 'Nov 2026',
+                description: 'Beginner Mandarin Pinyin, four tones, and stroke order study sheet.',
+                url: '#'
+            },
+            {
+                name: 'Anne_Frank_Presentation.pdf',
+                type: 'PDF',
+                category: 'Notes',
+                size: '890 KB',
+                date: 'Dec 2026',
+                description: 'Presentation slides on Anne Frank’s The Diary of a Young Girl.',
+                url: '#'
+            }
+        ];
+
+        const PROJECTS_DATA = [
+            {
+                name: 'C23 Terminal Tic-Tac-Toe',
+                date: 'Dec 2026',
+                kind: 'C23 Project',
+                detail: 'CSE114 lab group project (Section 72_B2, Group 2) with Md. Tanvir Hasan Akash. Features a 3x3 board, 14x14 renderer, ANSI colors, scoring, and rematches.'
+            },
+            {
+                name: 'C Student Management System',
+                date: 'Dec 2026',
+                kind: 'CLI App',
+                detail: 'Command-line student records manager written in C and submitted on GitHub.'
+            },
+            {
+                name: 'Raylib GUI Calculator',
+                date: 'Sep 2026',
+                kind: 'Desktop GUI',
+                detail: 'Graphical desktop calculator built in C using the Raylib library.',
+                launch: 'calculator',
+                launchLabel: 'Launch Calculator.app'
+            },
+            {
+                name: 'DIU Take-Off Contest',
+                date: 'Dec 2026',
+                kind: 'Competition',
+                detail: 'Participant in the DIU Take-Off Programming Competition at Daffodil International University.'
+            },
+            {
+                name: 'Competitive Programming',
+                date: 'Ongoing',
+                kind: 'Practice',
+                detail: 'Active problem solving in C, C++, Python, and Java on CodeChef, beecrowd, HackerRank, VJudge, and LeetCode.'
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================================
+               1. LIVE DYNAMIC 12-HOUR CLOCK (updates every second)
+               ========================================================= */
+            const clockEl = document.getElementById('live-clock');
+            function updateClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const seconds = String(now.getSeconds()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12 || 12;
+                clockEl.textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            /* =========================================================
+               2. WINDOW MANAGEMENT (Focus, Open, Close, Collapse, Reset)
+               ========================================================= */
+            let topZ = 150;
+            let activeWinId = 'about';
+
+            function focusWindow(id) {
+                const win = document.getElementById('win-' + id);
+                if (!win) return;
+                document.querySelectorAll('.mac-window').forEach(w => w.classList.remove('active'));
+                topZ += 1;
+                win.style.zIndex = topZ;
+                win.classList.add('active');
+                activeWinId = id;
+            }
+
+            function openWindow(id) {
+                const win = document.getElementById('win-' + id);
+                if (!win) return;
+                const wasHidden = win.classList.contains('hidden');
+                win.classList.remove('hidden', 'collapsed');
+                focusWindow(id);
+                if (id === 'terminal') {
+                    if (wasHidden && typeof resetTerminalSession === 'function') {
+                        resetTerminalSession();
+                    }
+                    const input = document.getElementById('term-input');
+                    if (input) setTimeout(() => input.focus(), 50);
+                }
+                closeAllMenus();
+            }
+
+            function closeWindow(id) {
+                const win = document.getElementById('win-' + id);
+                if (win) win.classList.add('hidden');
+                if (id === 'terminal' && typeof resetTerminalSession === 'function') {
+                    resetTerminalSession();
+                }
+                closeAllMenus();
+            }
+
+            function toggleCollapse(id) {
+                const win = document.getElementById('win-' + id);
+                if (win) win.classList.toggle('collapsed');
+                focusWindow(id);
+            }
+
+            function openAllWindows() {
+                ['finder', 'about', 'projects', 'cp', 'setup', 'shared', 'calculator', 'terminal', 'notes', 'contact', 'trash'].forEach(openWindow);
+            }
+
+            function closeAllWindows() {
+                document.querySelectorAll('.mac-window').forEach(w => w.classList.add('hidden'));
+                if (typeof resetTerminalSession === 'function') resetTerminalSession();
+                closeAllMenus();
+            }
+
+            function resetWindowPositions() {
+                const defaults = {
+                    'about': [28, 32],
+                    'finder': [46, 66],
+                    'projects': [58, 76],
+                    'cp': [76, 132],
+                    'setup': [82, 110],
+                    'shared': [94, 96],
+                    'calculator': [88, 260],
+                    'terminal': [74, 140],
+                    'notes': [108, 160],
+                    'contact': [84, 112],
+                    'trash': [132, 210],
+                    'about-mac': [70, 150]
+                };
+                Object.entries(defaults).forEach(([id, [top, left]]) => {
+                    const win = document.getElementById('win-' + id);
+                    if (win) {
+                        win.style.top = top + 'px';
+                        win.style.left = left + 'px';
+                        win.classList.remove('collapsed');
+                    }
+                });
+                closeAllMenus();
+            }
+
+            /* Automatically ensure About Me is open & focused on load */
+            openWindow('about');
+
+            /* Focus on click/touch anywhere inside a window */
+            document.querySelectorAll('.mac-window').forEach(win => {
+                const id = win.id.replace('win-', '');
+                win.addEventListener('mousedown', () => focusWindow(id));
+                win.addEventListener('touchstart', () => focusWindow(id), { passive: true });
+            });
+
+            /* Close & Collapse buttons in title bars */
+            document.querySelectorAll('.btn-close').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeWindow(btn.dataset.win);
+                });
+            });
+
+            document.querySelectorAll('.btn-collapse').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleCollapse(btn.dataset.win);
+                });
+            });
+
+            /* Quick-launch buttons inside About Me & OK button in About This Mac */
+            document.querySelectorAll('[data-open]').forEach(btn => {
+                btn.addEventListener('click', () => openWindow(btn.dataset.open));
+            });
+
+            document.querySelectorAll('[data-close]').forEach(btn => {
+                btn.addEventListener('click', () => closeWindow(btn.dataset.close));
+            });
+
+            /* Double-click title bar to collapse/shade */
+            document.querySelectorAll('.title-bar').forEach(bar => {
+                bar.addEventListener('dblclick', (e) => {
+                    if (e.target.closest('.title-bar-btn')) return;
+                    const win = bar.closest('.mac-window');
+                    if (win) toggleCollapse(win.id.replace('win-', ''));
+                });
+            });
+
+            /* =========================================================
+               3. DRAGGING & RESIZING WINDOWS
+               ========================================================= */
+            let dragState = null;
+            let resizeState = null;
+
+            document.querySelectorAll('.title-bar').forEach(bar => {
+                bar.addEventListener('mousedown', startDrag);
+                bar.addEventListener('touchstart', startDrag, { passive: false });
+            });
+
+            document.querySelectorAll('.resize-handle').forEach(handle => {
+                handle.addEventListener('mousedown', startResize);
+            });
+
+            function startDrag(e) {
+                if (e.target.closest('.title-bar-btn')) return;
+                if (window.innerWidth <= 760) return;
+
+                const win = e.currentTarget.closest('.mac-window');
+                if (!win) return;
+                focusWindow(win.id.replace('win-', ''));
+
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const rect = win.getBoundingClientRect();
+
+                dragState = { win, offsetX: clientX - rect.left, offsetY: clientY - rect.top };
+                e.preventDefault();
+            }
+
+            function startResize(e) {
+                if (window.innerWidth <= 760) return;
+                const win = e.currentTarget.closest('.mac-window');
+                if (!win) return;
+                focusWindow(win.id.replace('win-', ''));
+                const rect = win.getBoundingClientRect();
+
+                resizeState = {
+                    win,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    startW: rect.width,
+                    startH: rect.height
+                };
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                if (dragState) {
+                    const maxLeft = window.innerWidth - 80;
+                    const maxTop = window.innerHeight - 48;
+                    dragState.win.style.left = Math.max(0, Math.min(maxLeft, e.clientX - dragState.offsetX)) + 'px';
+                    dragState.win.style.top = Math.max(0, Math.min(maxTop, e.clientY - dragState.offsetY - 24)) + 'px';
+                } else if (resizeState) {
+                    const newW = Math.max(280, resizeState.startW + (e.clientX - resizeState.startX));
+                    const newH = Math.max(180, resizeState.startH + (e.clientY - resizeState.startY));
+                    resizeState.win.style.width = newW + 'px';
+                    resizeState.win.style.height = newH + 'px';
+                }
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if (!dragState) return;
+                const t = e.touches[0];
+                dragState.win.style.left = Math.max(0, t.clientX - dragState.offsetX) + 'px';
+                dragState.win.style.top = Math.max(0, t.clientY - dragState.offsetY - 24) + 'px';
+            }, { passive: false });
+
+            window.addEventListener('mouseup', () => { dragState = null; resizeState = null; });
+            window.addEventListener('touchend', () => { dragState = null; });
+
+            /* =========================================================
+               4. TOP MENU BAR & DROPDOWN ACTIONS
+               ========================================================= */
+            function closeAllMenus() {
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('open'));
+            }
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('.dropdown-option')) return;
+                    const wasOpen = item.classList.contains('open');
+                    closeAllMenus();
+                    if (!wasOpen) item.classList.add('open');
+                    e.stopPropagation();
+                });
+            });
+
+            document.querySelectorAll('.dropdown-option').forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const action = opt.dataset.action;
+                    if (!action || opt.classList.contains('disabled')) return;
+
+                    switch (action) {
+                        case 'open':
+                            openWindow(opt.dataset.target);
+                            break;
+                        case 'new-terminal':
+                            if (typeof resetTerminalSession === 'function') resetTerminalSession();
+                            openWindow('terminal');
+                            break;
+                        case 'open-all':
+                            openAllWindows();
+                            break;
+                        case 'close-active':
+                            if (activeWinId) closeWindow(activeWinId);
+                            break;
+                        case 'close-all':
+                            closeAllWindows();
+                            break;
+                        case 'collapse-active':
+                            if (activeWinId) toggleCollapse(activeWinId);
+                            closeAllMenus();
+                            break;
+                        case 'reset-windows':
+                            resetWindowPositions();
+                            break;
+                        case 'sort-icons':
+                            sortIconsAlphabetically();
+                            break;
+                        case 'wallpaper':
+                            setWallpaper(opt.dataset.color, opt.dataset.label);
+                            break;
+                        case 'copy-email':
+                            copyEmail();
+                            closeAllMenus();
+                            break;
+                        case 'empty-trash':
+                            confirmEmptyTrash();
+                            break;
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#menubar')) closeAllMenus();
+                if (!e.target.closest('.desktop-icon')) {
+                    document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+                }
+            });
+
+            function setWallpaper(color, label) {
+                document.documentElement.style.setProperty('--desktop-bg', color);
+                document.body.style.backgroundColor = color;
+                closeAllMenus();
+                showAlert('Desktop pattern changed to ' + label + '.');
+            }
+
+            /* =========================================================
+               5. DESKTOP ICONS (Click selects, Double-click opens; Single tap on mobile)
+               ========================================================= */
+            document.querySelectorAll('.desktop-icon').forEach(icon => {
+                const target = icon.dataset.target;
+                icon.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
+                    icon.classList.add('selected');
+                    if (window.innerWidth <= 760) openWindow(target);
+                });
+                icon.addEventListener('dblclick', () => openWindow(target));
+                icon.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openWindow(target);
+                    }
+                });
+            });
+
+            function sortIconsAlphabetically() {
+                const grid = document.getElementById('icon-grid');
+                const icons = Array.from(grid.children);
+                icons.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+                icons.forEach(icon => grid.appendChild(icon));
+                closeAllMenus();
+            }
+
+            /* =========================================================
+               6. PROJECTS FINDER LIST VIEW
+               ========================================================= */
+            let projSortAsc = true;
+            function renderProjects() {
+                const tbody = document.getElementById('projects-tbody');
+                tbody.innerHTML = '';
+                PROJECTS_DATA.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'finder-row';
+                    tr.innerHTML = `
+                        <td><span style="margin-right:6px;">&#128196;</span><strong>${p.name}</strong></td>
+                        <td>${p.date}</td>
+                        <td>${p.kind}</td>
+                    `;
+                    tr.addEventListener('click', () => {
+                        tbody.querySelectorAll('.finder-row').forEach(r => r.classList.remove('selected'));
+                        tr.classList.add('selected');
+                        const detailEl = document.getElementById('project-detail');
+                        detailEl.innerHTML = `<strong>${p.name} (${p.date}):</strong> ${p.detail}`;
+                        if (p.launch) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'mac-btn primary';
+                            btn.style.marginLeft = '8px';
+                            btn.textContent = p.launchLabel || 'Launch App';
+                            btn.addEventListener('click', () => openWindow(p.launch));
+                            detailEl.appendChild(btn);
+                        }
+                    });
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.querySelectorAll('#win-projects th[data-sort]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const field = th.dataset.sort;
+                    projSortAsc = !projSortAsc;
+                    PROJECTS_DATA.sort((a, b) =>
+                        projSortAsc ? a[field].localeCompare(b[field]) : b[field].localeCompare(a[field])
+                    );
+                    renderProjects();
+                });
+            });
+            renderProjects();
+
+            /* =========================================================
+               7. SHARED FILES (Tabs, Live Search, Clear, Local Upload)
+               ========================================================= */
+            let activeSharedCategory = 'All';
+            let sharedSearchQuery = '';
+
+            const sharedSearchInput = document.getElementById('shared-search-input');
+            const sharedClearBtn = document.getElementById('shared-clear-btn');
+            const sharedUploadInput = document.getElementById('shared-upload-input');
+            const sharedToggleAddBtn = document.getElementById('shared-toggle-add-btn');
+
+            // Create inline Add Entry form dynamically right under the Shared Files toolbar
+            const sharedToolbarEl = document.querySelector('#win-shared .shared-toolbar');
+            const sharedAddForm = document.createElement('div');
+            sharedAddForm.className = 'shared-add-form';
+            sharedAddForm.innerHTML = `
+                <input type="text" id="new-file-name" class="shared-inline-input" placeholder="File name (e.g. Notes.pdf)" style="flex:1;">
+                <select id="new-file-cat" class="shared-inline-input" style="min-width:74px;">
+                    <option value="PDF">PDF</option>
+                    <option value="Code">Code</option>
+                    <option value="Notes">Notes</option>
+                </select>
+                <input type="text" id="new-file-url" class="shared-inline-input" placeholder="URL (or #)" style="flex:1;">
+                <input type="text" id="new-file-desc" class="shared-inline-input" placeholder="Short description" style="flex:1.2;">
+                <button type="button" class="mac-btn primary" id="new-file-save-btn" style="padding:2px 8px; font-size:10px;">Save</button>
+            `;
+            sharedToolbarEl.parentNode.insertBefore(sharedAddForm, sharedToolbarEl.nextSibling);
+
+            sharedToggleAddBtn.addEventListener('click', () => {
+                sharedAddForm.classList.toggle('open');
+                if (sharedAddForm.classList.contains('open')) {
+                    document.getElementById('new-file-name').focus();
+                }
+            });
+
+            document.getElementById('new-file-save-btn').addEventListener('click', () => {
+                const name = document.getElementById('new-file-name').value.trim();
+                const cat = document.getElementById('new-file-cat').value;
+                const url = document.getElementById('new-file-url').value.trim() || '#';
+                const desc = document.getElementById('new-file-desc').value.trim() || 'Added via Shared Files editor.';
+                if (!name) {
+                    showAlert('Please enter a file name.');
+                    return;
+                }
+                const ext = (name.includes('.') ? name.split('.').pop() : cat).toUpperCase();
+                SHARED_FILES.unshift({
+                    name,
+                    type: ext,
+                    category: cat,
+                    size: '—',
+                    date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+                    description: desc,
+                    url
+                });
+                document.getElementById('new-file-name').value = '';
+                document.getElementById('new-file-url').value = '';
+                document.getElementById('new-file-desc').value = '';
+                sharedAddForm.classList.remove('open');
+                renderSharedFiles();
+            });
+
+            sharedClearBtn.addEventListener('click', () => {
+                sharedSearchInput.value = '';
+                sharedSearchQuery = '';
+                sharedClearBtn.classList.remove('visible');
+                renderSharedFiles();
+                sharedSearchInput.focus();
+            });
+
+            sharedUploadInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+                const cat = ext === 'PDF' ? 'PDF' : (['C', 'CPP', 'PY', 'JAVA', 'ZIP', 'JS', 'HTML'].includes(ext) ? 'Code' : 'Notes');
+                const sizeKB = Math.max(1, Math.round(file.size / 1024)) + ' KB';
+                const blobUrl = URL.createObjectURL(file);
+
+                SHARED_FILES.unshift({
+                    name: file.name,
+                    type: ext,
+                    category: cat,
+                    size: sizeKB,
+                    date: 'Local',
+                    description: 'Added in this browser session (local preview).',
+                    url: blobUrl
+                });
+                sharedUploadInput.value = '';
+                renderSharedFiles();
+            });
+
+            function renderSharedFiles() {
+                const tbody = document.getElementById('shared-tbody');
+                const statusCount = document.getElementById('shared-status-count');
+                tbody.innerHTML = '';
+
+                const filtered = SHARED_FILES.filter(file => {
+                    const matchesCategory = activeSharedCategory === 'All' || file.category === activeSharedCategory;
+                    if (!matchesCategory) return false;
+                    if (!sharedSearchQuery) return true;
+                    const haystack = `${file.name} ${file.type} ${file.category} ${file.description || ''}`.toLowerCase();
+                    return haystack.includes(sharedSearchQuery);
+                });
+
+                if (filtered.length === 0) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td colspan="5" style="text-align:center; padding:26px 12px; color:#555;">No matching files found.</td>`;
+                    tbody.appendChild(tr);
+                } else {
+                    filtered.forEach(file => {
+                        const realIdx = SHARED_FILES.indexOf(file);
+                        const tr = document.createElement('tr');
+                        tr.className = 'finder-row';
+                        const isPlaceholder = file.url === '#';
+                        tr.innerHTML = `
+                            <td>
+                                <div style="font-weight:700;">&#128196; ${file.name}</div>
+                                ${file.description ? `<div style="font-size:9.5px; color:#555; margin-top:2px;">${file.description}</div>` : ''}
+                            </td>
+                            <td>${file.type}</td>
+                            <td>${file.size}</td>
+                            <td>${file.date}</td>
+                            <td>
+                                <div class="shared-action-cell">
+                                    <a href="${file.url}" class="mac-btn shared-dl-btn" style="padding:2px 6px; font-size:10px;" ${isPlaceholder ? 'data-placeholder="true"' : 'download target="_blank" rel="noopener noreferrer"'}>Open</a>
+                                    <button type="button" class="mac-btn shared-edit-btn" style="padding:2px 5px; font-size:10px;" title="Edit entry">Edit</button>
+                                    <button type="button" class="mac-btn shared-del-btn" style="padding:2px 5px; font-size:10px;" title="Delete entry">✕</button>
+                                </div>
+                            </td>
+                        `;
+                        const dlBtn = tr.querySelector('.shared-dl-btn');
+                        if (isPlaceholder) {
+                            dlBtn.addEventListener('click', (ev) => {
+                                ev.preventDefault();
+                                showAlert('Click "Edit" next to this file to add a real PDF, Google Drive, or GitHub URL.');
+                            });
+                        }
+                        tr.querySelector('.shared-edit-btn').addEventListener('click', () => {
+                            tr.innerHTML = `
+                                <td colspan="5" style="background:#f9f9f0; padding:6px;">
+                                    <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">
+                                        <input type="text" class="shared-inline-input edit-name" value="${file.name}" style="flex:1;">
+                                        <input type="text" class="shared-inline-input edit-url" value="${file.url}" placeholder="URL" style="flex:1;">
+                                        <input type="text" class="shared-inline-input edit-desc" value="${file.description || ''}" placeholder="Description" style="flex:1.2;">
+                                        <button type="button" class="mac-btn primary save-row-btn" style="padding:2px 7px; font-size:10px;">Save</button>
+                                        <button type="button" class="mac-btn cancel-row-btn" style="padding:2px 7px; font-size:10px;">Cancel</button>
+                                    </div>
+                                </td>
+                            `;
+                            tr.querySelector('.save-row-btn').addEventListener('click', () => {
+                                file.name = tr.querySelector('.edit-name').value.trim() || file.name;
+                                file.url = tr.querySelector('.edit-url').value.trim() || '#';
+                                file.description = tr.querySelector('.edit-desc').value.trim();
+                                renderSharedFiles();
+                            });
+                            tr.querySelector('.cancel-row-btn').addEventListener('click', renderSharedFiles);
+                        });
+                        tr.querySelector('.shared-del-btn').addEventListener('click', () => {
+                            if (realIdx !== -1) SHARED_FILES.splice(realIdx, 1);
+                            renderSharedFiles();
+                        });
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                statusCount.textContent = filtered.length + (filtered.length === 1 ? ' item' : ' items');
+            }
+            renderSharedFiles();
+
+            /* =========================================================
+               8. INTERACTIVE RETRO TERMINAL + C23 TIC-TAC-TOE ENGINE
+               ========================================================= */
+            const termOut = document.getElementById('term-output');
+            const termForm = document.getElementById('term-form');
+            const termInput = document.getElementById('term-input');
+            const termPromptEl = document.querySelector('.term-prompt');
+
+            document.getElementById('terminal-body').addEventListener('click', () => termInput.focus());
+
+            function appendTerm(text, color) {
+                const div = document.createElement('div');
+                if (color) div.style.color = color;
+                div.textContent = text;
+                termOut.appendChild(div);
+                termOut.scrollTop = termOut.scrollHeight;
+            }
+
+            function appendTermHTML(html) {
+                const div = document.createElement('div');
+                div.innerHTML = html;
+                termOut.appendChild(div);
+                termOut.scrollTop = termOut.scrollHeight;
+            }
+
+            /* --- C23 Terminal Tic-Tac-Toe (DIU CSE114 · Section 72_B2 · Group 2) --- */
+            const TERM_WIN_LINES = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+
+            let termGameActive = false;
+            let termGamePhase = 'shell'; // 'shell' | 'play' | 'rematch'
+            let tgBoard = Array(9).fill('');
+            let tgTurn = 'X';
+            let tgScores = { X: 0, O: 0, D: 0 };
+
+            function checkTermWinner(b) {
+                for (const line of TERM_WIN_LINES) {
+                    const [a, c, d] = line;
+                    if (b[a] && b[a] === b[c] && b[a] === b[d]) {
+                        return { winner: b[a], line };
+                    }
+                }
+                if (b.every(cell => cell !== '')) return { winner: 'D', line: [] };
+                return null;
+            }
+
+            function formatTermCell(idx, winLine) {
+                const val = tgBoard[idx];
+                const isWin = winLine.includes(idx);
+                if (!val) {
+                    return `<span style="color:#667066;"> ${idx + 1} </span>`;
+                }
+                if (isWin) {
+                    return `<span style="color:#4ade80; font-weight:700; background:#1a3a1a;"> ${val} </span>`;
+                }
+                if (val === 'X') {
+                    return `<span style="color:#38bdf8; font-weight:700;"> X </span>`;
+                }
+                return `<span style="color:#fbbf24; font-weight:700;"> O </span>`;
+            }
+
+            function printTermBoard(winLine = []) {
+                const c = (i) => formatTermCell(i, winLine);
+                const border = `<span style="color:#94a3b8;">   +-----+-----+-----+</span>`;
+                const spacer = `<span style="color:#94a3b8;">   |     |     |     |</span>`;
+                const r0 = `<span style="color:#94a3b8;">   |</span> ${c(0)} <span style="color:#94a3b8;">|</span> ${c(1)} <span style="color:#94a3b8;">|</span> ${c(2)} <span style="color:#94a3b8;">|</span>`;
+                const r1 = `<span style="color:#94a3b8;">   |</span> ${c(3)} <span style="color:#94a3b8;">|</span> ${c(4)} <span style="color:#94a3b8;">|</span> ${c(5)} <span style="color:#94a3b8;">|</span>`;
+                const r2 = `<span style="color:#94a3b8;">   |</span> ${c(6)} <span style="color:#94a3b8;">|</span> ${c(7)} <span style="color:#94a3b8;">|</span> ${c(8)} <span style="color:#94a3b8;">|</span>`;
+
+                appendTermHTML(
+                    `<span style="color:#38bdf8; font-weight:700;">=== TIC-TAC-TOE (C23 Terminal Edition) ===</span>\n` +
+                    `<span style="color:#94a3b8;">DIU CSE114 · Section 72_B2 · Group 2</span>\n` +
+                    `<span style="color:#e2e8f0;">Score -&gt; Player X: ${tgScores.X} | Player O: ${tgScores.O} | Draws: ${tgScores.D}</span>\n\n` +
+                    `${border}\n${spacer}\n${r0}\n${spacer}\n` +
+                    `${border}\n${spacer}\n${r1}\n${spacer}\n` +
+                    `${border}\n${spacer}\n${r2}\n${spacer}\n${border}\n`
+                );
+            }
+
+            function setTermPrompt(text, color) {
+                termPromptEl.textContent = text;
+                termPromptEl.style.color = color || '#7cfc7c';
+            }
+
+            function startTermTicTacToe(resetScores = false) {
+                if (resetScores) tgScores = { X: 0, O: 0, D: 0 };
+                tgBoard = Array(9).fill('');
+                tgTurn = 'X';
+                termGameActive = true;
+                termGamePhase = 'play';
+                printTermBoard();
+                setTermPrompt(`Player ${tgTurn} [1-9] (or 'q' to quit):`, tgTurn === 'X' ? '#38bdf8' : '#fbbf24');
+            }
+
+            function exitTermTicTacToe() {
+                termGameActive = false;
+                termGamePhase = 'shell';
+                setTermPrompt('mahin@diu ~ %', '#7cfc7c');
+                appendTerm('Exited Tic-Tac-Toe. Returned to zsh.', '#94a3b8');
+            }
+
+            function launchTerminalTicTacToe() {
+                const win = document.getElementById('win-terminal');
+                if (!win) return;
+                win.classList.remove('hidden', 'collapsed');
+                focusWindow('terminal');
+                closeAllMenus();
+                appendTerm('mahin@diu ~ % ./tictactoe', '#7cfc7c');
+                startTermTicTacToe(false);
+                setTimeout(() => termInput.focus(), 50);
+            }
+
+            setTermPrompt('mahin@diu ~ %', '#7cfc7c');
+            appendTerm('Welcome to MahinOS 9.2 (zsh) — type "help" or "./tictactoe".', '#8be08b');
+
+            termForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const raw = termInput.value.trim();
+                termInput.value = '';
+
+                /* Handle interactive Tic-Tac-Toe input loop */
+                if (termGameActive) {
+                    if (termGamePhase === 'rematch') {
+                        appendTerm(`Play again? (y/n): ${raw}`, '#cbd5e1');
+                        const ans = raw.toLowerCase();
+                        if (ans === 'y' || ans === 'yes') {
+                            startTermTicTacToe(false);
+                        } else if (ans === 'n' || ans === 'no' || ans === 'q') {
+                            exitTermTicTacToe();
+                        } else {
+                            appendTerm('[ERROR] Please enter y or n.', '#f87171');
+                        }
+                        return;
+                    }
+
+                    appendTerm(`Player ${tgTurn} [1-9]: ${raw}`, tgTurn === 'X' ? '#38bdf8' : '#fbbf24');
+                    if (raw.toLowerCase() === 'q' || raw.toLowerCase() === 'quit') {
+                        exitTermTicTacToe();
+                        return;
+                    }
+                    const move = parseInt(raw, 10);
+                    if (isNaN(move) || move < 1 || move > 9) {
+                        appendTerm('[ERROR] Invalid input! Enter a number from 1 to 9 (or q to quit).', '#f87171');
+                        return;
+                    }
+                    const idx = move - 1;
+                    if (tgBoard[idx] !== '') {
+                        appendTerm(`[ERROR] Cell ${move} is already occupied! Choose another cell.`, '#f87171');
+                        return;
+                    }
+
+                    tgBoard[idx] = tgTurn;
+                    const res = checkTermWinner(tgBoard);
+                    if (res) {
+                        tgScores[res.winner] += 1;
+                        printTermBoard(res.line);
+                        if (res.winner === 'D') {
+                            appendTerm("=== It's a Draw! ===", '#fbbf24');
+                        } else {
+                            appendTerm(`=== Player ${res.winner} Wins! ===`, '#4ade80');
+                        }
+                        termGamePhase = 'rematch';
+                        setTermPrompt('Play again? (y/n):', '#4ade80');
+                        return;
+                    }
+
+                    tgTurn = tgTurn === 'X' ? 'O' : 'X';
+                    printTermBoard();
+                    setTermPrompt(`Player ${tgTurn} [1-9] (or 'q' to quit):`, tgTurn === 'X' ? '#38bdf8' : '#fbbf24');
+                    return;
+                }
+
+                if (!raw) return;
+                appendTerm('mahin@diu ~ % ' + raw, '#7cfc7c');
+
+                const parts = raw.split(/\s+/);
+                const cmd = parts[0].toLowerCase();
+                const arg = parts.slice(1).join(' ');
+
+                switch (cmd) {
+                    case 'help':
+                        appendTerm('Commands: help, whoami, ls, cat readme, projects, setup, neofetch, date, echo [text], play, ./tictactoe, tictactoe, calc, clear');
+                        break;
+                    case 'play':
+                    case './tictactoe':
+                    case 'tictactoe':
+                        startTermTicTacToe(false);
+                        break;
+                    case 'calc':
+                        appendTerm('Launching Calculator.app...', '#8be08b');
+                        openWindow('calculator');
+                        break;
+                    case 'whoami':
+                        appendTerm('Mohammad Mahin Rahman (Mahin) — CSE Undergrad, DIU (ID: 262-15-297)');
+                        break;
+                    case 'ls':
+                        appendTerm('Readme.txt   Projects/   Setup.cfg   Shared_Files/   tictactoe*   Calculator.app   Log_Notes.txt   Contact.vcf   Trash/');
+                        break;
+                    case 'cat':
+                        if (arg.toLowerCase() === 'readme' || arg.toLowerCase() === 'readme.txt') {
+                            appendTerm('Mahin | B.Sc. CSE @ Daffodil International University (Summer 2026).\nLiving in DIU Hostel, Birulia, Dhaka. Aspire Leaders Cohort 3 (2026).\nGoal: Global Undergraduate Exchange Program (2027-2028).');
+                        } else {
+                            appendTerm('cat: ' + (arg || '(missing file)') + ': try "cat readme"');
+                        }
+                        break;
+                    case 'projects':
+                        appendTerm('1. C23 Terminal Tic-Tac-Toe (CSE114, Dec 2026)\n2. C Student Management System (GitHub, Dec 2026)\n3. Raylib GUI Calculator (Sep 2026)\n4. DIU Take-Off Competition (Dec 2026)\n5. CP: CodeChef, beecrowd, HackerRank, VJudge, LeetCode');
+                        break;
+                    case 'setup':
+                        appendTerm('Host: 2026 13" MacBook Air M5 (16GB / 512GB) + External Monitor\nVM:   Debian 13 ARM64 (KDE Plasma via VMware Fusion)\nCLI:  Zsh, Starship, Kitty, iTerm2, Neovim, bat, lsd, fastfetch, yazi');
+                        break;
+                    case 'neofetch':
+                        appendTerm(
+`    .--.       mahin@macbook-air
+   |o_o |      -----------------
+   |:_/ |      OS: MahinOS 9.2 / Debian 13 ARM64
+  //   \\ \\     Host: MacBook Air M5 (16GB)
+ (|     | )    Shell: zsh + starship
+/'\\_   _/'\\    Editor: Neovim
+\\___)=(___/    Fonts: Century Schoolbook, JetBrains Mono`, '#a8e6a8');
+                        break;
+                    case 'date':
+                        appendTerm(new Date().toString());
+                        break;
+                    case 'echo':
+                        appendTerm(arg);
+                        break;
+                    case 'clear':
+                        termOut.innerHTML = '';
+                        break;
+                    default:
+                        appendTerm('zsh: command not found: ' + cmd + ' (type "help")', '#ffb3b3');
+                }
+            });
+
+            /* =========================================================
+               9. RETRO ALERT DIALOG, EMPTY TRASH & COPY EMAIL
+               ========================================================= */
+            const alertOverlay = document.getElementById('alert-overlay');
+            const alertMessage = document.getElementById('alert-message');
+            const alertButtons = document.getElementById('alert-buttons');
+
+            function showAlert(msg, buttons) {
+                alertMessage.textContent = msg;
+                alertButtons.innerHTML = '';
+                const list = buttons || [{ label: 'OK', primary: true, onClick: hideAlert }];
+                list.forEach(cfg => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'mac-btn' + (cfg.primary ? ' primary' : '');
+                    btn.textContent = cfg.label;
+                    btn.addEventListener('click', cfg.onClick);
+                    alertButtons.appendChild(btn);
+                });
+                alertOverlay.classList.add('show');
+            }
+
+            function hideAlert() {
+                alertOverlay.classList.remove('show');
+            }
+
+            let trashEmptied = false;
+            document.getElementById('empty-trash-btn').addEventListener('click', confirmEmptyTrash);
+
+            function confirmEmptyTrash() {
+                closeAllMenus();
+                if (trashEmptied) {
+                    showAlert('The Trash is already empty.');
+                    return;
+                }
+                showAlert(
+                    'Are you sure you want to permanently remove deleted bugs, dangling C pointers, and unused Windows VMs?',
+                    [
+                        { label: 'Cancel', primary: false, onClick: hideAlert },
+                        { label: 'Empty Trash', primary: true, onClick: performEmptyTrash }
+                    ]
+                );
+            }
+
+            function performEmptyTrash() {
+                trashEmptied = true;
+                document.getElementById('trash-content').innerHTML =
+                    '<div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">The Trash is empty.</div>' +
+                    '<div class="body-copy" style="font-size: 12.5px; color: #444; margin-bottom: 12px;">All dangling pointers safely freed.</div>' +
+                    '<button type="button" class="mac-btn" id="restore-trash-btn">Restore Items</button>';
+                document.getElementById('trash-status-count').textContent = '0 items';
+                document.getElementById('trash-status-size').textContent = '0 K';
+                document.getElementById('restore-trash-btn').addEventListener('click', restoreTrash);
+                hideAlert();
+                showAlert('Trash emptied. 4.2 MB of old bugs freed.');
+            }
+
+            function restoreTrash() {
+                trashEmptied = false;
+                document.getElementById('trash-content').innerHTML =
+                    '<div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">3 items waiting to be deleted:</div>' +
+                    '<div class="body-copy" style="font-size: 12.5px; color: #333; margin-bottom: 14px;">Deleted bugs, dangling C pointers, and unused Windows VMs.</div>' +
+                    '<button type="button" class="mac-btn primary" id="empty-trash-btn">Empty Trash...</button>';
+                document.getElementById('trash-status-count').textContent = '3 items';
+                document.getElementById('trash-status-size').textContent = '4.2 MB';
+                document.getElementById('empty-trash-btn').addEventListener('click', confirmEmptyTrash);
+            }
+
+            /* =========================================================
+               10. TIC-TAC-TOE APP LOGIC
+               ========================================================= */
+            const tttBoardEl = document.getElementById('ttt-board');
+            const tttStatusEl = document.getElementById('ttt-status');
+            const tttModeEl = document.getElementById('ttt-mode');
+            const tttScoreX = document.getElementById('ttt-score-x');
+            const tttScoreO = document.getElementById('ttt-score-o');
+            const tttScoreD = document.getElementById('ttt-score-d');
+
+            const WIN_LINES = [
+                [0,1,2],[3,4,5],[6,7,8],
+                [0,3,6],[1,4,7],[2,5,8],
+                [0,4,8],[2,4,6]
+            ];
+
+            let tttBoard = Array(9).fill('');
+            let tttTurn = 'X';
+            let tttOver = false;
+            let tttScores = { X: 0, O: 0, D: 0 };
+
+            function checkWinner(b) {
+                for (const line of WIN_LINES) {
+                    const [a, c, d] = line;
+                    if (b[a] && b[a] === b[c] && b[a] === b[d]) {
+                        return { winner: b[a], line };
+                    }
+                }
+                if (b.every(cell => cell !== '')) return { winner: 'D', line: [] };
+                return null;
+            }
+
+            function renderTTT(winLine = []) {
+                tttBoardEl.innerHTML = '';
+                tttBoard.forEach((val, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ttt-cell';
+                    if (val === 'X') btn.classList.add('x-mark');
+                    if (val === 'O') btn.classList.add('o-mark');
+                    if (winLine.includes(idx)) btn.classList.add('win-cell');
+                    btn.textContent = val;
+                    btn.disabled = tttOver || val !== '';
+                    btn.addEventListener('click', () => handleTTTMove(idx));
+                    tttBoardEl.appendChild(btn);
+                });
+            }
+
+            function updateTTTScoreUI() {
+                tttScoreX.textContent = tttScores.X;
+                tttScoreO.textContent = tttScores.O;
+                tttScoreD.textContent = tttScores.D;
+            }
+
+            function handleTTTMove(idx) {
+                if (tttOver || tttBoard[idx]) return;
+                tttBoard[idx] = tttTurn;
+                const res = checkWinner(tttBoard);
+                if (res) {
+                    tttOver = true;
+                    tttScores[res.winner] += 1;
+                    updateTTTScoreUI();
+                    tttStatusEl.textContent = res.winner === 'D' ? "It's a Draw!" : `${res.winner} Wins!`;
+                    renderTTT(res.line);
+                    return;
+                }
+                tttTurn = tttTurn === 'X' ? 'O' : 'X';
+                tttStatusEl.textContent = `Turn: ${tttTurn}`;
+                renderTTT();
+
+                if (tttModeEl.value !== '2p' && tttTurn === 'O' && !tttOver) {
+                    setTimeout(cpuMoveTTT, 240);
+                }
+            }
+
+            function minimax(b, isMax) {
+                const res = checkWinner(b);
+                if (res) {
+                    if (res.winner === 'O') return 10;
+                    if (res.winner === 'X') return -10;
+                    return 0;
+                }
+                let best = isMax ? -Infinity : Infinity;
+                for (let i = 0; i < 9; i++) {
+                    if (!b[i]) {
+                        b[i] = isMax ? 'O' : 'X';
+                        const score = minimax(b, !isMax);
+                        b[i] = '';
+                        best = isMax ? Math.max(best, score) : Math.min(best, score);
+                    }
+                }
+                return best;
+            }
+
+            function cpuMoveTTT() {
+                const empties = tttBoard.map((v, i) => (v === '' ? i : -1)).filter(i => i !== -1);
+                if (!empties.length) return;
+                let choice = empties[Math.floor(Math.random() * empties.length)];
+                if (tttModeEl.value === 'smart') {
+                    let bestScore = -Infinity;
+                    for (const i of empties) {
+                        tttBoard[i] = 'O';
+                        const score = minimax(tttBoard, false);
+                        tttBoard[i] = '';
+                        if (score > bestScore) {
+                            bestScore = score;
+                            choice = i;
+                        }
+                    }
+                }
+                handleTTTMove(choice);
+            }
+
+            function resetTTTRound() {
+                tttBoard = Array(9).fill('');
+                tttTurn = 'X';
+                tttOver = false;
+                tttStatusEl.textContent = 'Turn: X';
+                renderTTT();
+            }
+
+            document.getElementById('ttt-rematch-btn').addEventListener('click', resetTTTRound);
+            document.getElementById('ttt-reset-score-btn').addEventListener('click', () => {
+                tttScores = { X: 0, O: 0, D: 0 };
+                updateTTTScoreUI();
+                resetTTTRound();
+            });
+            tttModeEl.addEventListener('change', resetTTTRound);
+            renderTTT();
+
+            /* =========================================================
+               11. CALCULATOR APP LOGIC
+               ========================================================= */
+            const calcDisplay = document.getElementById('calc-display');
+            const calcSub = document.getElementById('calc-sub');
+            let calcExpr = '';
+            let calcFresh = true;
+
+            function updateCalcDisplay(val) {
+                calcDisplay.textContent = val || '0';
+            }
+
+            function handleCalcInput(key) {
+                if (key === 'C') {
+                    calcExpr = '';
+                    calcFresh = true;
+                    calcSub.textContent = '';
+                    updateCalcDisplay('0');
+                    return;
+                }
+                if (key === 'BKSP') {
+                    calcExpr = calcExpr.slice(0, -1);
+                    updateCalcDisplay(calcExpr || '0');
+                    return;
+                }
+                if (key === '=') {
+                    if (!calcExpr) return;
+                    try {
+                        const sanitized = calcExpr.replace(/[^0-9+\-*/.()]/g, '');
+                        const result = Function(`"use strict"; return (${sanitized})`)();
+                        const rounded = Number.isFinite(result) ? String(Number(result.toFixed(8))) : 'Error';
+                        calcSub.textContent = `${calcExpr} =`;
+                        calcExpr = rounded === 'Error' ? '' : rounded;
+                        calcFresh = true;
+                        updateCalcDisplay(rounded);
+                    } catch {
+                        calcSub.textContent = 'Invalid';
+                        calcExpr = '';
+                        calcFresh = true;
+                        updateCalcDisplay('Error');
+                    }
+                    return;
+                }
+                if (calcFresh && /[0-9.]/.test(key)) {
+                    calcExpr = '';
+                    calcFresh = false;
+                } else {
+                    calcFresh = false;
+                }
+                calcExpr += key;
+                updateCalcDisplay(calcExpr);
+            }
+
+            document.querySelectorAll('#calc-grid .calc-btn').forEach(btn => {
+                btn.addEventListener('click', () => handleCalcInput(btn.dataset.calc));
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (activeWinId !== 'calculator') return;
+                const calcWin = document.getElementById('win-calculator');
+                if (calcWin.classList.contains('hidden')) return;
+                if (/[0-9+\-*/.]/.test(e.key)) {
+                    handleCalcInput(e.key);
+                } else if (e.key === 'Enter' || e.key === '=') {
+                    e.preventDefault();
+                    handleCalcInput('=');
+                } else if (e.key === 'Backspace') {
+                    handleCalcInput('BKSP');
+                } else if (e.key === 'Escape' || e.key.toLowerCase() === 'c') {
+                    handleCalcInput('C');
+                }
+            });
+
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            copyEmailBtn.addEventListener('click', copyEmail);
+
+            const copyDiuEmailBtn = document.getElementById('copy-diu-email-btn');
+            if (copyDiuEmailBtn) {
+                copyDiuEmailBtn.addEventListener('click', () => copyTextToClipboard('262-15-297@diu.edu.bd', copyDiuEmailBtn, 'Copy Email'));
+            }
+
+            function copyTextToClipboard(text, btn, defaultLabel) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    if (btn) {
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+                    }
+                } catch (err) {
+                    showAlert('Email: ' + text);
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
+
+            function copyEmail() {
+                copyTextToClipboard('mohammadmahin248@gmail.com', copyEmailBtn, 'Copy Email');
+            }
+
+            /* =========================================================
+               12. CLASSIC MAC FINDER BROWSER
+               ========================================================= */
+            const FINDER_ITEMS = [
+                { label: 'Readme.txt', glyph: '&#128196;', target: 'about' },
+                { label: 'Projects', glyph: '&#128193;', target: 'projects' },
+                { label: 'Shared Files', glyph: '&#128194;', target: 'shared' },
+                { label: 'CP Profiles', glyph: '&#127942;', target: 'cp' },
+                { label: 'Setup & Tools', glyph: '&#9881;', target: 'setup' },
+                { label: 'Log & Notes', glyph: '&#128221;', target: 'notes' },
+                { label: 'Calculator.app', glyph: '&#129518;', target: 'calculator' },
+                { label: 'Terminal', glyph: '&gt;_', target: 'terminal' },
+                { label: 'Contact', glyph: '&#128231;', target: 'contact' },
+                { label: 'Trash', glyph: '&#128465;', target: 'trash' }
+            ];
+
+            const finderGrid = document.getElementById('finder-grid');
+            const finderHeading = document.getElementById('finder-heading');
+            const finderStatus = document.getElementById('finder-status');
+
+            function renderFinderView(viewName) {
+                if (!finderGrid) return;
+                finderHeading.textContent = viewName === 'Desktop'
+                    ? 'Desktop — All Portfolio Items'
+                    : viewName + ' — Quick Open';
+                finderGrid.innerHTML = '';
+
+                const map = {
+                    'Desktop': FINDER_ITEMS,
+                    'Projects': [{ label: 'Open Projects Folder', glyph: '&#128193;', target: 'projects' }, { label: 'Launch Calculator.app', glyph: '&#129518;', target: 'calculator' }],
+                    'Shared Files': [{ label: 'Open Shared Files', glyph: '&#128194;', target: 'shared' }],
+                    'Competitive Programming': [{ label: 'Open CP Profiles', glyph: '&#127942;', target: 'cp' }],
+                    'Contact': [{ label: 'Open Contact Links', glyph: '&#128231;', target: 'contact' }],
+                    'Terminal': [{ label: 'New Terminal', glyph: '&gt;_', target: 'terminal' }],
+                    'Calculator': [{ label: 'Launch Calculator.app', glyph: '&#129518;', target: 'calculator' }],
+                    'Trash': [{ label: 'Open Trash', glyph: '&#128465;', target: 'trash' }]
+                };
+
+                const items = map[viewName] || FINDER_ITEMS;
+                items.forEach(item => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'finder-item-card';
+                    card.innerHTML = `<span class="finder-item-glyph">${item.glyph}</span><span>${item.label}</span>`;
+                    card.addEventListener('click', () => openWindow(item.target));
+                    finderGrid.appendChild(card);
+                });
+                finderStatus.textContent = `${items.length} item${items.length === 1 ? '' : 's'} in ${viewName}`;
+            }
+
+            document.querySelectorAll('.finder-side-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.finder-side-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderFinderView(btn.dataset.finderView);
+                });
+            });
+            renderFinderView('Desktop');
+
+            /* =========================================================
+               13. LIVE EDITABLE LOG & NOTES (JOURNAL)
+               ========================================================= */
+            const notesEditor = document.getElementById('notes-editor');
+            const notesStatus = document.getElementById('notes-status');
+            const notesSavedAt = document.getElementById('notes-saved-at');
+
+            function updateNotesStatus(markEdited = false) {
+                if (!notesEditor) return;
+                const text = notesEditor.value.trim();
+                const words = text ? text.split(/\s+/).length : 0;
+                notesStatus.textContent = `${words} word${words === 1 ? '' : 's'} · ${notesEditor.value.length} chars`;
+                if (markEdited) {
+                    const t = new Date();
+                    notesSavedAt.textContent = `Edited ${t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+                }
+            }
+
+            if (notesEditor) {
+                updateNotesStatus(false);
+                notesEditor.addEventListener('input', () => updateNotesStatus(true));
+
+                document.getElementById('notes-stamp-btn').addEventListener('click', () => {
+                    const stamp = `\n\n[${new Date().toLocaleString()}]\n`;
+                    notesEditor.value += stamp;
+                    notesEditor.focus();
+                    notesEditor.scrollTop = notesEditor.scrollHeight;
+                    updateNotesStatus(true);
+                });
+
+                document.getElementById('notes-copy-btn').addEventListener('click', () => {
+                    copyTextToClipboard(notesEditor.value, document.getElementById('notes-copy-btn'), 'Copy');
+                });
+
+                document.getElementById('notes-clear-btn').addEventListener('click', () => {
+                    notesEditor.value = '';
+                    notesEditor.focus();
+                    updateNotesStatus(true);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
