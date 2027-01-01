@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mohammad Mahin Rahman | CSE Student &amp; Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mohammad Mahin Rahman — B.Sc. in Computer Science & Engineering student at Daffodil International University (DIU).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* Default Crisp Light Mode matching Hasin Rehana reference screenshot */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --link: #2563eb;
+      --link-hover: #1d4ed8;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --pill-bg: #f1f5f9;
+      --pill-text: #0f172a;
+      --avatar-bg: #f1f5f9;
+      --avatar-ring: #f1f5f9;
+      --avatar-border: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --search-bg: rgba(255, 255, 255, 0.98);
+    }
+
+    /* Deep Navy-Slate Dark Mode */
+    html.dark {
+      --bg: #0f1419;
+      --surface: #161b22;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --subtle: #8b949e;
+      --border: #30363d;
+      --link: #58a6ff;
+      --link-hover: #79c0ff;
+      --header-bg: rgba(15, 20, 25, 0.95);
+      --pill-bg: #161b22;
+      --pill-text: #e6edf3;
+      --avatar-bg: #161b22;
+      --avatar-ring: #ffffff;
+      --avatar-border: #30363d;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+      --search-bg: rgba(15, 20, 25, 0.97);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.72;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Wide container with generous horizontal padding */
+    .hr-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Sticky Top Header (72px height) */
+    .hr-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hr-header.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hr-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 24px;
+    }
+
+    .hr-brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hr-brand:hover {
+      text-decoration: none;
+      color: var(--link);
+    }
+
+    .hr-navlinks {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .hr-navlinks::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hr-navlink {
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hr-navlink:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hr-navlink.active {
+      color: var(--link);
+      border-bottom: 2.5px solid var(--link);
+    }
+
+    .hr-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Rounded-square bordered icon buttons (Search & Theme) */
+    .hr-ibtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hr-ibtn:hover {
+      border-color: var(--link);
+      color: var(--link);
+      background-color: var(--pill-bg);
+    }
+
+    .hr-ibtn svg {
+      fill: currentColor;
+    }
+
+    .hr-hide-desktop {
+      display: none;
+    }
+
+    .hr-mobile-menu {
+      display: none;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 24px 16px;
+    }
+
+    .hr-mobile-menu.open {
+      display: flex;
+    }
+
+    .hr-mlink {
+      padding: 12px 0;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hr-mlink:last-child {
+      border-bottom: none;
+    }
+
+    /* Sections */
+    .hr-section {
+      padding: 64px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .h-title {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    /* Hero Section (#home) */
+    .hr-hero {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 64px;
+      align-items: start;
+      padding-top: 84px;
+      padding-bottom: 96px;
+    }
+
+    .hr-bio {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hr-avatar {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background-color: var(--avatar-bg);
+      border: 4px solid var(--avatar-ring);
+      box-shadow: 0 0 0 1px var(--avatar-border), var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      user-select: none;
+    }
+
+    .hr-name {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hr-role {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .hr-affil {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--link);
+      margin-bottom: 22px;
+    }
+
+    /* Circular light-bordered social icon buttons */
+    .hr-socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hr-sbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hr-sbtn:hover {
+      transform: translateY(-2px);
+      border-color: var(--link);
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .hr-sbtn svg {
+      fill: currentColor;
+    }
+
+    .about p {
+      margin: 0 0 18px;
+      color: var(--text);
+      font-size: 1.01rem;
+      line-height: 1.75;
+    }
+
+    .about .updated {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--subtle);
+      margin-top: 22px;
+      margin-bottom: 0;
+    }
+
+    /* Updates Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline li {
+      color: var(--text);
+    }
+
+    .timeline .time {
+      display: inline-block;
+      min-width: 92px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Projects (.pubs) */
+    .muted-line {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: -8px 0 22px;
+    }
+
+    .pubs {
+      margin: 0;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pubs li {
+      color: var(--text);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      margin-left: 8px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--link);
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    /* Two-column Timeline Grid (Experience & Education) */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .exp-title .h-title {
+      margin-bottom: 0;
+    }
+
+    .exp-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-left: 28px;
+    }
+
+    .exp-rail {
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background-color: var(--border);
+    }
+
+    .exp-item {
+      position: relative;
+    }
+
+    .exp-dot {
+      position: absolute;
+      left: -27px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      border: 3px solid var(--link);
+    }
+
+    .exp-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exp-role {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .exp-place {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .exp-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Subgroups & Bullets */
+    .subgroup {
+      margin-top: 36px;
+    }
+
+    .subhead {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .bullets {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullets li {
+      color: var(--text);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 36px 36px 48px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .small-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Full-Screen Search Overlay */
+    .ani-search {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--search-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 80px 20px 40px;
+      overflow-y: auto;
+    }
+
+    .ani-search.open {
+      display: flex;
+    }
+
+    .ani-x {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .ani-wrap {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .ani-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    .ani-input {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ani-input svg {
+      fill: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .ani-input input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .ani-results {
+      list-style: none;
+      margin: 16px 0 12px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ani-results .empty {
+      color: var(--muted);
+      padding: 14px 4px;
+      font-size: 0.95rem;
+    }
+
+    .ani-results .item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .ani-results .item.active,
+    .ani-results .item:hover {
+      border-color: var(--link);
+    }
+
+    .ani-results .lab {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--link);
+      margin-bottom: 4px;
+    }
+
+    .ani-results .txt {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .ani-results mark {
+      background: rgba(37, 99, 235, 0.18);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    html.dark .ani-results mark {
+      background: rgba(96, 165, 250, 0.28);
+    }
+
+    .ani-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hr-container,
+      .hr-section,
+      .footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .hr-navlinks {
+        display: none;
+      }
+      .hr-hide-desktop {
+        display: inline-flex;
+      }
+      .hr-hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding-top: 48px;
+        padding-bottom: 56px;
+      }
+      .exp-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="hr-header">
+    <div class="hr-container hr-nav">
+      <a class="hr-brand" href="#home">Mohammad Mahin Rahman</a>
+
+      <nav class="hr-navlinks" aria-label="Primary">
+        <a href="#home" class="hr-navlink active">Home</a>
+        <a href="#updates" class="hr-navlink">Updates</a>
+        <a href="#projects" class="hr-navlink">Projects</a>
+        <!--   <a href="#experience" class="hr-navlink">Experience</a>   -->
+        <a href="#education" class="hr-navlink">Education</a>
+        <a href="#certifications" class="hr-navlink">Certifications</a>
+        <a href="#clubs" class="hr-navlink">Clubs</a>
+      </nav>
+
+      <div class="hr-actions">
+        <button id="hrOpenSearch" class="hr-ibtn" title="Search ( / )" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5L20.49 19l-5-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+        </button>
+        <button id="hrTheme" class="hr-ibtn" title="Toggle dark mode" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"></path></svg>
+        </button>
+        <button id="hrBurger" class="hr-ibtn hr-hide-desktop" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="hrMobileMenu" class="hr-mobile-menu" aria-label="Mobile">
+      <a href="#home" class="hr-mlink">Home</a>
+      <a href="#updates" class="hr-mlink">Updates</a>
+      <a href="#projects" class="hr-mlink">Projects</a>
+      <!--  <a href="#experience" class="hr-mlink">Experience</a> -->
+      <a href="#education" class="hr-mlink">Education</a>
+      <a href="#certifications" class="hr-mlink">Certifications</a>
+      <a href="#clubs" class="hr-mlink">Clubs</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hr-section hr-container hr-hero">
+      <aside class="hr-bio">
+        <img src="profile.jpg" alt="Mohammad Mahin Rahman" class="hr-avatar">
+        <h1 class="hr-name">Mohammad Mahin Rahman</h1>
+        <div class="hr-role">B.Sc. in Computer Science &amp; Engineering Student</div>
+        <a class="hr-affil" href="https://daffodilvarsity.edu.bd/" target="_blank" rel="noopener">
+          Daffodil International University
+        </a>
+
+        <div class="hr-socials" aria-label="Contact and professional profiles">
+          <a class="hr-sbtn" href="mailto:mohammadmahin248@gmail.com" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+          </a>
+          <a class="hr-sbtn" href="https://scholar.google.com/citations?user=pGCWBm4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5zM6 14h12v2H6zM8 18h8v2H8z"></path></svg>
+          </a>
+          <a class="hr-sbtn" href="https://github.com/mmahinrahman" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 .5a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.35-1.77-1.35-1.77-1.1-.76.08-.74.08-.74 1.22.09 1.86 1.25 1.86 1.25 1.08 1.85 2.83 1.31 3.52 1 .11-.79.42-1.31.76-1.61-2.67-.3-5.48-1.33-5.48-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.5.12-3.14 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.64.24 2.84.12 3.14.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0012 .5z"></path></svg>
+          </a>
+          <a class="hr-sbtn" href="https://www.linkedin.com/in/mmahinrahman/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3zM9 8.98h3.84v1.64h.06c.53-1 1.83-2.06 3.76-2.06 4.02 0 4.76 2.65 4.76 6.1v6.32h-4v-5.6c0-1.34-.02-3.07-1.87-3.07-1.88 0-2.17 1.46-2.17 2.97v5.7H9z"></path></svg>
+          </a>
+          <a class="hr-sbtn" href="https://www.instagram.com/m_mahin_rahman" target="_blank" rel="noopener" title="Instagram">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+          </a>
+          <a class="hr-sbtn" href="cv.pdf" download="Mohammad_Mahin_Rahman_CV.pdf" title="Download CV (PDF)">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zm0 0l6 6M8 13h8M8 17h8M8 9h4"></path></svg>
+          </a>
+        </div>
+      </aside>
+
+      <div class="about">
+        <h2 class="h-title">About Me</h2>
+        <p>
+          I am an undergraduate student pursuing a B.Sc. in Computer Science &amp; Engineering at Daffodil International University (DIU). My focus is on <em>C/C++</em>, <em>Python</em>, <em>Java</em>, <em>algorithmic problem solving</em>, and building practical terminal and desktop applications.
+        </p>
+        <p>
+          I enjoy customizing <em>Linux/Debian</em> environments (Debian 13 ARM64 with KDE Plasma, Zsh, Starship, Kitty, and Neovim) and regularly practice on competitive programming platforms including CodeChef, beecrowd, HackerRank, VJudge, and LeetCode.
+        </p>
+        <p>
+          I am a Cohort 3 graduate of the <em>Aspire Leaders Program</em> and an active member of the DIU Computer Programming Club (CPC), preparing to join DIU ACM soon.
+        </p>
+        <p class="updated">Updated January 2027</p>
+      </div>
+    </section>
+
+    <!-- Updates Section -->
+    <section id="updates" class="hr-section hr-container">
+      <h2 class="h-title">Updates</h2>
+      <ul class="timeline">
+        <li><span class="time">Dec 2026</span> — Completed and submitted the terminal-based <strong>C23 Tic-Tac-Toe</strong> group lab project for CSE114.</li>
+        <li><span class="time">Dec 2026</span> — Built and published a <strong>C Student Management System</strong> project on GitHub.</li>
+        <li><span class="time">Dec 2026</span> — Participated in the <strong>DIU Take-Off</strong> programming competition at Daffodil International University.</li>
+        <li><span class="time">Nov 2026</span> — Graduated from the <strong>Aspire Leaders Program</strong> (Cohort 3).</li>
+        <li><span class="time">Oct 2026</span> — Participated in the <strong>Math Olympiad – BUBT Math Jamboree 2026</strong> (Undergraduate Level).</li>
+        <li><span class="time">Sep 2026</span> — Developed a GUI calculator application in C using the <strong>Raylib</strong> library.</li>
+        <li><span class="time">Jul 2026</span> — Participated in the <strong>DIU Mathematics Olympiad – Summer 2026</strong> (Preliminary Round).</li>
+      </ul>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="hr-section hr-container">
+      <h2 class="h-title">Projects</h2>
+      <p class="muted-line">
+        Selected coursework and personal programming projects. Visit
+        <a href="https://github.com/mmahinrahman" target="_blank" rel="noopener">GitHub</a>
+        for source repositories.
+      </p>
+
+      <ol class="pubs">
+        <li id="proj-1">
+          <strong>C23 Tic-Tac-Toe Terminal Game</strong> — Group lab project (CSE114, Section 72_B2) at Daffodil International University (Dec 2026).
+          <a class="pill" href="https://github.com/TanvirHasanAkash/CSE114-Lab-Project-72_B2_G2" target="_blank" rel="noopener">Code</a>
+        </li>
+        <li id="proj-2">
+          <strong>C Student Management System</strong> — Console-based student record management application written in C.
+          <a class="pill" href="https://github.com/mmahinrahman/Student_Management_System" target="_blank" rel="noopener">Code</a>
+        </li>
+        <li id="proj-3">
+          <strong>Raylib GUI Calculator</strong> — Graphical user interface calculator application built in C using the Raylib library (Sep 2026).
+          <!--<a class="pill" href="https://github.com/mmahinrahman" target="_blank" rel="noopener">Code</a>-->
+        </li>
+        <li id="proj-4">
+          <strong>Personal Portfolio Website</strong> — Academic portfolio hosted on GitHub Pages (mmahinrahman.github.io).
+          <a class="pill" href="https://mmahinrahman.github.io" target="_blank" rel="noopener">Site</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Experience Section 
+    <section id="experience" class="hr-section hr-container exp">
+      <div class="exp-grid">
+        <div class="exp-title"><h2 class="h-title">Experience</h2></div>
+        <div class="exp-timeline">
+          <div class="exp-rail" aria-hidden="true"></div>
+
+          <article class="exp-item" id="exp-cp">
+            <div class="exp-dot" aria-hidden="true"></div>
+            <div class="exp-card">
+              <div class="exp-role">Competitive Programming &amp; Problem Solving</div>
+              <div class="exp-place">Independent Practice</div>
+              <div class="exp-meta">2025 – Present</div>
+              <p class="exp-desc">Regular practice in C, C++, Python, and Java on CodeChef, beecrowd, HackerRank, VJudge, and LeetCode. Participated in DIU Take-Off programming competition (Dec 2026).</p>
+            </div>
+          </article>
+
+          <article class="exp-item" id="exp-aspire">
+            <div class="exp-dot" aria-hidden="true"></div>
+            <div class="exp-card">
+              <div class="exp-role">Aspire Leaders Program (Cohort 3)</div>
+              <div class="exp-place">Graduate</div>
+              <div class="exp-meta">Jul 2026 – Nov 2026</div>
+              <p class="exp-desc">Completed foundational leadership modules, masterclasses, and project assignments via the Engage Portal.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- Education & Technical Skills Section -->
+    <section id="education" class="hr-section hr-container exp">
+      <div class="exp-grid">
+        <div class="exp-title"><h2 class="h-title">Education &amp;<br>Technical Skills</h2></div>
+        <div class="exp-timeline">
+          <div class="exp-rail" aria-hidden="true"></div>
+
+          <article class="exp-item" id="edu-diu">
+            <div class="exp-dot" aria-hidden="true"></div>
+            <div class="exp-card">
+              <div class="exp-role">B.Sc. in Computer Science &amp; Engineering</div>
+              <div class="exp-place">Daffodil International University, Dhaka</div>
+              <div class="exp-meta">Summer 2026 – Present</div>
+              <p class="exp-desc">Undergraduate studies focused on algorithmic problem-solving in C and C++, data structures, clean software fundamentals </p>
+            </div>
+          </article>
+
+          <article class="exp-item" id="edu-hsc">
+            <div class="exp-dot" aria-hidden="true"></div>
+            <div class="exp-card">
+              <div class="exp-role">Higher Secondary Certificate (HSC)</div>
+              <div class="exp-place">BIAM Model School &amp; College, Bogura</div>
+              <div class="exp-meta">Science Group</div>
+              <p class="exp-desc">Completed higher secondary education with a foundation in mathematics and science.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="subgroup">
+        <div class="subhead">Technical Skills</div>
+        <ul class="bullets">
+          <li id="sk-1"><strong>Programming:</strong> C, C++, Python, Java.</li>
+          <li id="sk-2"><strong>Systems &amp; Tools:</strong> Linux (Debian 13 ARM64, KDE Plasma), Zsh, Starship, Kitty, Neovim, Git, GitHub, LaTeX (Overleaf).</li>
+          <li id="sk-3"><strong>Libraries &amp; Problem Solving:</strong> Raylib, Data Structures &amp; Algorithms, Competitive Programming.</li>
+          <li id="sk-4"><strong>Languages:</strong> Bengali (Native), English, Mandarin Chinese (Beginner).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Licenses & Certifications Section -->
+    <section id="certifications" class="hr-section hr-container">
+      <h2 class="h-title">Licenses &amp; Certifications</h2>
+      <ul class="bullets">
+        <li id="cert-1"><strong>Aspire Leaders Program (Cohort 3)</strong> — Aspire Institute, Graduated Nov 2026. Completed foundational leadership modules, masterclasses, and project assignments.</li>
+        <li id="cert-2"><strong>Math Olympiad – BUBT Math Jamboree 2026</strong> — Bangladesh University of Business &amp; Technology (BUBT), Issued Oct 2026 · Credential ID: <code>BMJ-2026-0200</code>. Certificate of Participation (Undergraduate Level), organized by the Department of Mathematics &amp; Statistics.</li>
+        <li id="cert-3"><strong>DIU Mathematics Olympiad – Summer 2026</strong> — DIU Mathematical Society (DIUMS), Issued Jul 2026 · Credential ID: <code>262-15-297</code>. Certificate of Participation (Preliminary Round), organized by the Faculty of Science &amp; Information Technology.</li>
+      </ul>
+    </section>
+
+    <!-- Clubs & Activities Section -->
+    <section id="clubs" class="hr-section hr-container">
+      <h2 class="h-title">Clubs &amp; Activities</h2>
+      <ul class="bullets">
+        <li id="club-1"><strong>DIU Computer Programming Club (CPC)</strong> — Active Member, Daffodil International University.</li>
+        <li id="club-2"><strong>DIU ACM Student Chapter</strong> — Joining Soon.</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hr-container footer">
+      <div>© 2027 Mohammad Mahin Rahman — Daffodil International University</div>
+      <div class="small-links">
+        <a href="https://scholar.google.com/citations?user=pGCWBm4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <span>•</span>
+        <a href="https://github.com/mmahinrahman" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full-Screen Search Overlay -->
+  <div id="aniSearch" class="ani-search" aria-hidden="true" role="dialog" aria-label="Site search">
+    <button id="aniClose" class="ani-x" title="Close" aria-label="Close search">✕</button>
+    <div class="ani-wrap">
+      <h1 class="ani-title">Search</h1>
+      <div class="ani-input">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 5L20.49 19l-5-5z"></path></svg>
+        <input id="aniField" type="search" placeholder="Search…" autocomplete="off">
+      </div>
+      <ul id="aniResults" class="ani-results" role="listbox" aria-label="Search results"></ul>
+      <div class="ani-hint">↑/↓ to navigate • Enter to open • Esc to close</div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle (default light mode, persisted in localStorage)
+    const hrThemeBtn = document.getElementById('hrTheme');
+    const hrStored = localStorage.getItem('theme');
+    if (hrStored === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    hrThemeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile hamburger menu
+    const hrBurger = document.getElementById('hrBurger');
+    const hrMenu = document.getElementById('hrMobileMenu');
+    hrBurger.addEventListener('click', () => {
+      const open = hrMenu.classList.toggle('open');
+      hrBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    hrMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hrMenu.classList.remove('open');
+      hrBurger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Header shadow on scroll + smooth scroll with offset + scrollspy
+    const hrHeader = document.querySelector('.hr-header');
+    addEventListener('scroll', () => hrHeader.classList.toggle('scrolled', scrollY > 2));
+    const hrHeaderH = 72;
+    const hrLinks = [...document.querySelectorAll('.hr-navlink')];
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        const y = el.getBoundingClientRect().top + window.scrollY - hrHeaderH;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    const hrSections = [...document.querySelectorAll('section[id]')];
+    const hrIO = new IntersectionObserver((entries) => {
+      entries.forEach(ent => {
+        if (ent.isIntersecting) {
+          const id = ent.target.id;
+          hrLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0.01 });
+    hrSections.forEach(s => hrIO.observe(s));
+
+    // Build search index
+    const hrIndex = [];
+    function hrAdd(el, label, href) {
+      const text = el.textContent.replace(/\s+/g, ' ').trim();
+      if (text.length < 2) return;
+      hrIndex.push({ text, label, href });
+    }
+    document.querySelectorAll('section[id] .h-title').forEach(h => {
+      const sec = h.closest('section[id]');
+      hrAdd(h, 'Section', `#${sec.id}`);
+    });
+    document.querySelectorAll('#updates li, #projects li, #experience .exp-item, #education .exp-item, #education li, #certifications li, #clubs li').forEach((node, i) => {
+      const el = node;
+      if (!el.id) el.id = 'it-' + i + '-' + Math.random().toString(36).slice(2, 7);
+      const sec = el.closest('section[id]').id;
+      hrAdd(el, sec.charAt(0).toUpperCase() + sec.slice(1), `#${el.id}`);
+    });
+
+    function hrSearch(q) {
+      const s = q.toLowerCase().trim();
+      if (!s) return [];
+      const hits = [];
+      for (const row of hrIndex) {
+        const p = row.text.toLowerCase().indexOf(s);
+        if (p !== -1) hits.push({ row, p, score: p + row.text.length * 0.001 });
+      }
+      hits.sort((a, b) => a.score - b.score);
+      return hits.slice(0, 40);
+    }
+
+    function hrHL(text, q) {
+      const i = text.toLowerCase().indexOf(q.toLowerCase());
+      if (i < 0) return text;
+      return text.slice(0, i) + '<mark>' + text.slice(i, i + q.length) + '</mark>' + text.slice(i + q.length);
+    }
+
+    // Full-screen search overlay logic
+    const aniSearch = document.getElementById('aniSearch');
+    const aniOpenBtn = document.getElementById('hrOpenSearch');
+    const aniCloseBtn = document.getElementById('aniClose');
+    const aniField = document.getElementById('aniField');
+    const aniResults = document.getElementById('aniResults');
+
+    function aniOpen() {
+      aniSearch.classList.add('open');
+      aniSearch.setAttribute('aria-hidden', 'false');
+      aniField.value = '';
+      aniRender([]);
+      setTimeout(() => aniField.focus(), 30);
+    }
+
+    function aniClose() {
+      aniSearch.classList.remove('open');
+      aniSearch.setAttribute('aria-hidden', 'true');
+      aniOpenBtn && aniOpenBtn.focus();
+    }
+
+    function aniRender(results) {
+      aniResults.innerHTML = '';
+      if (!results.length) {
+        const li = document.createElement('li');
+        li.className = 'empty';
+        li.textContent = aniField.value ? 'No matches' : 'Type to search…';
+        aniResults.appendChild(li);
+        return;
+      }
+      results.forEach((hit, idx) => {
+        const li = document.createElement('li');
+        li.className = 'item' + (idx === 0 ? ' active' : '');
+        li.setAttribute('data-href', hit.row.href);
+        li.innerHTML = `<div class="lab">${hit.row.label}</div><div class="txt">${hrHL(hit.row.text, aniField.value)}</div>`;
+        aniResults.appendChild(li);
+      });
+    }
+
+    aniOpenBtn.addEventListener('click', aniOpen);
+    aniCloseBtn.addEventListener('click', aniClose);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        aniOpen();
+      }
+      if (e.key === 'Escape' && aniSearch.classList.contains('open')) {
+        e.preventDefault();
+        aniClose();
+      }
+    });
+    aniField.addEventListener('input', () => aniRender(hrSearch(aniField.value)));
+    aniField.addEventListener('keydown', (e) => {
+      const items = [...aniResults.querySelectorAll('.item')];
+      if (!items.length) return;
+      let idx = items.findIndex(i => i.classList.contains('active'));
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        idx = Math.min(items.length - 1, idx + 1);
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        idx = Math.max(0, idx - 1);
+      }
+      items.forEach(i => i.classList.remove('active'));
+      if (items[idx]) items[idx].classList.add('active');
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const cur = aniResults.querySelector('.item.active');
+        if (!cur) return;
+        const href = cur.getAttribute('data-href');
+        aniClose();
+        if (href.startsWith('#')) {
+          const el = document.querySelector(href);
+          if (el) {
+            const y = el.getBoundingClientRect().top + window.scrollY - hrHeaderH;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          } else {
+            location.href = href;
+          }
+        } else {
+          window.open(href, '_blank', 'noopener');
+        }
+      }
+    });
+    aniResults.addEventListener('mouseover', (e) => {
+      const li = e.target.closest('.item');
+      if (!li) return;
+      aniResults.querySelectorAll('.item').forEach(i => i.classList.remove('active'));
+      li.classList.add('active');
+    });
+    aniResults.addEventListener('click', (e) => {
+      const li = e.target.closest('.item');
+      if (!li) return;
+      const href = li.getAttribute('data-href');
+      aniClose();
+      if (href.startsWith('#')) {
+        const el = document.querySelector(href);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - hrHeaderH;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        } else {
+          location.href = href;
+        }
+      } else {
+        window.open(href, '_blank', 'noopener');
+      }
+    });
+  </script>
+</body>
+</html>
